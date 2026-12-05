@@ -212,7 +212,7 @@ p {
 }
 
 .login-card {
-    padding: 48px;
+    padding: 25px;
     background: var(--white);
 }
 
@@ -223,7 +223,7 @@ p {
 }
 
 .login-title {
-    margin: 16px 0 19px;
+    margin: -4px 0 14px;
     font-size: 48px;
     line-height: 58px;
 }
