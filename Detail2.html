@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Royal Hotel</title>
+    <link rel="stylesheet" href="CSS/all.min.css">
+    <link rel="stylesheet" href="CSS/bootstrap.min.css">
+    <link rel="stylesheet" href="CSS/Detail.css">
+    <link rel="stylesheet" href="CSS/login.css">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+</head>
+
+<body>
+
+    <!-- ========== Header ========== -->
+<header class="site-header">
+    <nav class="navbar navbar-expand-lg" aria-label="Main navigation">
+        <div class="container-fluid">
+
+            <a class="navbar-brand brand" href="#">
+                <span class="brand-name">ROYAL HOTEL</span>
+                <span class="brand-tagline">LONDON &nbsp;·&nbsp; EST. 1924</span>
+            </a>
+
+            <!-- Mobile menu button (uses Bootstrap JS) -->
+            <button class="in-res navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse"
+                data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false"
+                aria-label="Toggle navigation">
+                <i class="fa-solid fa-bars" aria-hidden="true"></i>
+            </button>
+
+            <div class="collapse navbar-collapse" id="mainNavbar">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link" href="#">About us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Rooms</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Offers</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Contact</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="index.html" aria-current="page">Sign in</a></li>
+                </ul>
+
+                <a class="btn btn-royal btn-gold btn-book" href="#">Book your stay</a>
+            </div>
+
+        </div>
+    </nav>
+</header>
+<main class="Detail">
+
+<!-- ================= ROOM DETAILS HERO ================= -->
+
+<section class="room-gallery-section">
+
+    <div class="container">
+
+        <!-- Room Header -->
+        <div class="room-header">
+
+            <div class="room-heading">
+
+                <div class="breadcrumb">
+                    <span>Rooms & suites</span>
+                    <span>/</span>
+                    <span>Deluxe Room</span>
+                </div>
+
+                <p class="room-collection">THE ROYAL COLLECTION</p>
+
+                <h1>Deluxe Room</h1>
+
+                <p class="room-meta">
+                    36 m² <span>·</span>
+                    2 guests <span>·</span>
+                    1 king bed <span>·</span>
+                    Garden view
+                </p>
+
+            </div>
+
+            <!-- Price -->
+            <div class="room-header-price">
+
+                <h3>From £285</h3>
+
+                <p>per room, per night</p>
+
+                <button type="button" class="favorite-btn">
+                    ♡ &nbsp; Save to favorites
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- Main Gallery -->
+        <div class="room-gallery">
+
+            <!-- Main Image -->
+            <div class="main-room-image">
+
+                <img src="Images/Img/Deluxe.png"
+                     alt="Deluxe Room Main View">
+
+            </div>
+
+            <!-- Small Images -->
+            <div class="room-gallery-thumbnails">
+
+                <div class="thumbnail">
+                    <img src="Images/Img/Standard.png"
+                         alt="Deluxe Room Bedroom View">
+                </div>
+
+                <div class="thumbnail">
+                    <img src="Images/Img/Executive.png"
+                         alt="Deluxe Room Living Area">
+                </div>
+
+                <div class="thumbnail">
+                    <img src="Images/Img/Spa.png"
+                         alt="Deluxe Room Bathroom">
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= ROOM DETAILS SECTION ================= -->
+
+<section class="room-details-section">
+
+    <div class="container">
+
+        <div class="row">
+
+            <!-- LEFT: Room Information -->
+            <div class="col-12 col-lg-7 room-description">
+
+                <h2>Room to unwind.</h2>
+
+                <p class="room-intro">
+                    Soft morning light, thoughtful details and a view of our private
+                    garden. Our Deluxe Room brings together timeless London character
+                    and contemporary comfort, with a generous king bed, a quiet
+                    reading corner and a beautifully appointed marble bathroom.
+                </p>
+
+                <!-- Amenities -->
+                <div class="room-amenities">
+
+                    <h3>Everything you need</h3>
+
+                    <p>King-size bed with premium linen · Air conditioning</p>
+
+                    <p>Garden view · Blackout curtains</p>
+
+                    <p>Complimentary Wi-Fi · Smart TV</p>
+
+                    <p>Walk-in rain shower · Luxury bath amenities</p>
+
+                    <p>Nespresso coffee machine · In-room safe</p>
+
+                    <p>24-hour room service · Daily housekeeping</p>
+
+                </div>
+
+                <!-- Important Information -->
+                <div class="room-good-to-know">
+
+                    <h3>Good to know</h3>
+
+                    <p>
+                        Check-in from 3:00 PM · Check-out by 11:00 AM
+                        <br>
+                        Non-smoking room. Pets are not permitted.
+                        <br>
+                        Free cancellation until 15 Dec on our flexible rate.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- RIGHT: Booking Card -->
+            <div class="col-12 col-lg-5 booking-column">
+
+                <div class="room-booking-card">
+
+                    <h3>Make yourself at home.</h3>
+
+                    <h4>£285 / night</h4>
+
+                    <form class="room-reservation-form">
+
+                        <div class="form-group">
+                            <label for="room-checkin">Check-in</label>
+                            <input type="date"
+                                   id="room-checkin"
+                                   name="checkin">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="room-checkout">Check-out</label>
+                            <input type="date"
+                                   id="room-checkout"
+                                   name="checkout">
+                        </div>
+
+                        <div class="form-group">
+                          <label for="guests">Guests</label>
+        <input type="number" id="guests" name="guests"
+               min="1" value="2">
+                        </div>
+
+                        <!-- Price Summary -->
+                        <div class="booking-summary">
+
+                            <div>
+                                <span>3 nights × £285</span>
+                                <span>£855.00</span>
+                            </div>
+
+                            <div>
+                                <span>Taxes & service (10%)</span>
+                                <span>£85.50</span>
+                            </div>
+
+                            <div class="total-price">
+                                <span>Total</span>
+                                <span>£940.50</span>
+                            </div>
+
+                        </div>
+
+                        <button type="submit" class="reserve-btn">
+                            Reserve this room
+                        </button>
+
+                    </form>
+
+                    <p class="secure-booking">
+                        Secure booking · No hidden fees
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+</main>
+  <!-- ========== Footer ========== -->
+    <footer class="site-footer">
+        <p class="footer-brand">ROYAL HOTEL</p>
+        <p class="footer-slogan">A place to arrive. A feeling to return to.</p>
+        <nav class="footer-links" aria-label="Footer navigation">
+            <a href="#">About</a>
+            <a href="#">Services</a>
+            <a href="#">Contact us</a>
+        </nav>
+        <div class="footer-legal">
+            <span class="copyright">&copy; 2026 Royal Hotel</span>
+            <a href="#">Privacy policy</a>
+            <span class="separator">·</span>
+            <a href="#">Terms &amp; conditions</a>
+        </div>
+    </footer>
+</body>
+</html>
