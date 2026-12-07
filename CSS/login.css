@@ -389,7 +389,15 @@ body.dark-mode .nav-action {
         font-size: 19px;
         padding: 5px 8px !important;
     }
-
+    .brand-text{
+        font-size: 18px !important;
+    }
+    .brand-sub{
+        font-size: 7px  !important;
+    }
+    .ghhgg{
+        font-size: 16px !important;
+    }
 }
 /* ========== 5. Login section ========== */
 .login-section {

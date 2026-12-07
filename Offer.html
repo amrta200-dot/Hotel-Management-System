@@ -11,6 +11,7 @@
     <!-- <link rel="stylesheet" href="CSS/Home.css"> -->
     <link rel="stylesheet" href="CSS/ROOM&Details&OFFERS-CSS/Offer.css">
     <link rel="stylesheet" href="CSS/login.css">
+    <link rel="stylesheet" href="CSS/main.css">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,6 +20,59 @@
 </head>
 
 <body>
+
+    <!-- Help Button -->
+<button id="helpButton" class="help-button" type="button"
+        aria-label="Help" aria-expanded="false">
+    i
+</button>
+
+<!-- Help Form -->
+<div id="helpPanel" class="help-panel" aria-hidden="true">
+
+    <div class="help-header">
+        <div>
+            <h3>How can we help?</h3>
+            <p>Send us your question or complaint</p>
+        </div>
+
+        <button id="closeHelp" class="close-help" type="button"
+                aria-label="Close">
+            &times;
+        </button>
+    </div>
+
+    <form id="helpForm">
+
+        <label for="helpName">Your Name</label>
+        <input type="text" id="helpName" placeholder="Enter your name" required>
+
+        <label for="helpEmail">Email Address</label>
+        <input type="email" id="helpEmail" placeholder="Enter your email" required>
+
+        <label for="helpType">Request Type</label>
+        <select id="helpType" required>
+            <option value="">Choose request type</option>
+            <option value="Help">Help</option>
+            <option value="Complaint">Complaint</option>
+            <option value="Inquiry">Inquiry</option>
+            <option value="Other">Other</option>
+        </select>
+
+        <label for="helpMessage">Your Message</label>
+        <textarea id="helpMessage" rows="4"
+                  placeholder="Write your message here..." required></textarea>
+
+        <button type="submit" class="send-help">
+            Send Message
+        </button>
+
+        <p id="helpSuccess" class="help-success" role="status">
+            Your message has been saved successfully!
+        </p>
+
+    </form>
+</div>
 
     <!-- ========== Header ========== -->
     <!-- ========== Header ========== -->
@@ -285,8 +339,7 @@
             <a href="#">Terms &amp; conditions</a>
         </div>
     </footer>
-
     <script src="JS/bootstrap.bundle.min.js"></script>
-    <script src="JS/main.js"></script>
+    <script src="JS/Amr.js"></script>
 </body>
 </html>
