@@ -1,0 +1,395 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    
+}
+
+/* Hero Section */
+.brand-text {
+    font-family: 'Cormorant Garamond', serif;
+    color: #ffffff;
+    font-size: 1.8rem;
+    letter-spacing: 0.04em;
+    line-height: 1;
+}
+.brand-sub {
+    display: block;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.55rem;
+    letter-spacing: 0.3em;
+    color: #c9a56e;
+    margin-top: 4px;
+}
+.hero{   
+      padding-left: 4%;
+    padding-right: 4%;
+    margin: 0 auto;
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #8B8173;
+    letter-spacing: 0.2px;
+    line-height: 1.6;}
+.Room {
+    background-color: #F5F0E7;
+    padding: 25px 0 0 0;
+}
+/* Subtitle */
+
+.subtitle {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    color: #9A896F;
+    margin-bottom: 15px;
+}
+
+/* Heading */
+
+.hero-content h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 56px;
+    font-weight: 400;
+    line-height: 1.2;
+    color: #1C2C27;
+    margin-bottom: 20px;
+}
+
+/* Description */
+
+.description {
+    font-size: 15px;
+    line-height: 1.5;
+    color: #77766F;
+    max-width: 550px;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+    .hero-content h1 {
+        font-size: 42px;
+    }
+}
+
+@media (max-width: 576px) {
+    .hero-content h1 {
+        font-size: 36px;
+    }
+}
+
+
+/* ================= BOOKING FORM ================= */
+
+.booking-form {
+    
+    padding: 25px 20px;
+    margin: 35px 0;
+    align-items: end;
+    row-gap: 20px;
+    border: 1px solid #E5DED2;
+}
+
+/* Labels */
+
+.booking-form label {
+    display: block;
+    font-size: 13px;
+    font-weight: 650;
+    color: #555B53;
+    margin-bottom: 10px;
+}
+
+/* Inputs */
+
+.booking-form input {
+    width: 100%;
+    height: 45px;
+    padding: 10px 12px;
+
+    background-color: #F9F7F2;
+    border: 1px solid #DED8CE;
+    border-radius: 0;
+
+    color: #1C2C27;
+    font-size: 13px;
+
+}
+
+/* Input Focus */
+
+.booking-form input:focus {
+    /* border-color: #C9A66B; */
+    box-shadow: 0 0 0 2px rgba(201, 166, 107, 0.15);
+}
+
+/* Availability Button */
+
+.Submit-btn {
+    width: 100%;
+    height: 45px;
+
+    background-color: #1C2C27;
+    color: #FFFFFF;
+
+    border: 1px solid #1C2C27;
+    border-radius: 0;
+
+    font-size: 12px;
+    font-weight: 500;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.Submit-btn:hover {
+    background-color: #C9A66B;
+    border-color: #C9A66B;
+    color: #1C2C27;
+}
+
+
+/* Responsive */
+
+@media (max-width: 576px) {
+
+    .booking-form {
+        padding: 20px 15px;
+    }
+
+}
+/* ================= ROOM DESCRIPTION ================= */
+
+
+.room-description {
+
+    padding-bottom: 15px;
+}
+.line2 {
+     padding-left: 3.5%;
+    padding-right: 3.5%;
+    margin: 0 auto;
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #8B8173;
+    letter-spacing: 0.2px;
+    line-height: 1.6;
+}
+
+.line1{
+     padding-left: 3.5%;
+    padding-right: 3.5%;
+    margin: 0 0 10px;
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #1C2C27;
+    letter-spacing: 0.2px;
+    line-height: 1.6;
+}
+/*  */
+
+/* ================= ROOM CARDS ================= */
+
+.rooms {
+    padding: 0;
+    background-color: #F5F0E7;
+}
+
+/* Room Gallery */
+
+/* ================= ROOM GALLERY ================= */
+
+.room-gallery {
+    width: 100%;
+    max-width: 1500px;
+    padding-left: 4%;
+    padding-right: 4%;
+    margin: 0 auto;
+}
+
+.room-cards {
+    row-gap: 25px;
+}
+
+/* Responsive */
+
+@media (min-width: 1400px) {
+    .room-gallery {
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+}
+
+@media (max-width: 576px) {
+    .room-gallery {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+}
+
+/* Cards */
+
+.cards {
+    margin-bottom: 0;
+}
+
+.room-card {
+    background-color: #FFFFFF;
+    height: 100%;
+    overflow: hidden;
+       border-radius: 2px;
+}
+
+/* Room Image */
+
+.room-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+ 
+}
+
+.room-card img:hover {
+    transform: scale(1.04);
+}
+
+/* Room Information */
+
+.room-info {
+    padding: 22px;
+}
+
+/* Category */
+
+.room-category {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: #A18D6D;
+    margin-bottom: 15px;
+}
+
+/* Room Title */
+
+.room-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    font-weight: 400;
+    color: #1C2C27;
+    margin-bottom: 12px;
+}
+
+/* Details */
+
+.room-details {
+    font-size: 14px;
+    color: #88847C;
+    margin-bottom: 20px;
+}
+
+/* Price */
+
+.price {
+    display: block;
+    font-size: 16px;
+    font-weight: 400;
+    color: #1C2C27;
+    margin-bottom: 18px;
+}
+
+/* Button */
+
+.BTN-book {
+    width: 100%;
+    padding: 12px;
+    border-radius: 0;
+    font-size: 12px;
+    transition: 0.3s;
+    background-color: transparent;
+    border: 1px solid #C9A66B;
+    color: #1C2C27;
+}
+
+.BTN-book:hover {
+    background-color: #1C2C27;
+    border-color: #1C2C27;
+    color: #FFFFFF;
+}
+
+/* ================= PROMOTIONAL SECTION ================= */
+
+.advices {
+    background-color: #1C2C27;
+    color: #FFFFFF;
+    padding: 70px 0;
+    margin-top: 50px;
+        padding-left: 4%;
+    padding-right: 4%;
+}
+
+/* Subtitle */
+
+.advices-subtitle {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    color: #C9A66B;
+    margin-bottom: 20px;
+}
+
+/* Heading */
+
+.advices h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    font-weight: 400;
+    margin-bottom: 35px;
+    color: #FFFFFF;
+     
+}
+
+/* Benefits */
+
+.advices-content {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+        
+}
+
+.advices-content p {
+    font-size: 13px;
+    color: #E0DED5;
+    margin: 0;
+    padding-right: 25px;
+    
+}
+
+
+/* Responsive */
+
+@media (max-width: 768px) {
+
+    .room-card img {
+        height: 220px;
+    }
+
+    .advices {
+        padding: 45px 0;
+    }
+
+    .advices h2 {
+        font-size: 32px;
+    }
+
+    .advices-content {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+}

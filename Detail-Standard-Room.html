@@ -7,46 +7,88 @@
     <title>Login - Royal Hotel</title>
     <link rel="stylesheet" href="CSS/all.min.css">
     <link rel="stylesheet" href="CSS/bootstrap.min.css">
+<<<<<<< HEAD
     <link rel="stylesheet" href="ROOM&Details&OFFERS CSS/Detail.css">
+=======
+    <link rel="stylesheet" href="CSS/ROOM&Details&OFFERS-CSS/Detail.css">
+>>>>>>> fbc48868542fb58cd0da6b9ce16c94b74421b4cc
     <link rel="stylesheet" href="CSS/login.css">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"> 
 </head>
 
 <body>
 
     <!-- ========== Header ========== -->
-<header class="site-header">
-    <nav class="navbar navbar-expand-lg" aria-label="Main navigation">
-        <div class="container-fluid">
-
-            <a class="navbar-brand brand" href="#">
-                <span class="brand-name">ROYAL HOTEL</span>
-                <span class="brand-tagline">LONDON &nbsp;·&nbsp; EST. 1924</span>
-            </a>
-
-            <!-- Mobile menu button (uses Bootstrap JS) -->
-            <button class="in-res navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse"
-                data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false"
-                aria-label="Toggle navigation">
-                <i class="fa-solid fa-bars" aria-hidden="true"></i>
-            </button>
-
-            <div class="collapse navbar-collapse" id="mainNavbar">
-                <ul class="navbar-nav me-auto">
-                    <li class="nav-item"><a class="nav-link" href="#">About us</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#">Rooms</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#">Services</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#">Offers</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#">Contact</a></li>
-                    <li class="nav-item"><a class="nav-link active" href="index.html" aria-current="page">Sign in</a></li>
-                </ul>
-
-                <a class="btn btn-royal btn-gold btn-book" href="#">Book your stay</a>
+    <!-- ========== Header ========== -->
+    <header class="site-header">
+        <nav class="navbar navbar-expand-lg" aria-label="Main navigation">
+            <div class="container-fluid">
+                <a class="navbar-brand d-flex align-items-center gap-2" href="#">
+                    <i class="bi bi-flower1" style="color:#c9a56e; font-size: 1.8rem;"></i>
+                    <div>
+                        <span class="brand-text">ROYAL HOTEL</span>
+                        <span class="brand-sub">LUXURY &amp; LIFESTYLE</span>
+                    </div>
+                </a>
+                <!-- Navigation Links -->
+                <div class="collapse navbar-collapse" id="mainNavbar">
+                    <ul class="navbar-nav mx-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="Home.html">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="Room.html">Rooms</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">Services</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="Offer.html">Offers</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html">Login</a>
+                        </li>
+                    </ul>
+                    <!-- Booking Button for Mobile -->
+                    <a class="btn btn-royal btn-gold mobile-book-btn" href="#">
+                        Book your stay
+                    </a>
+                </div>
+                <!-- Navbar Actions -->
+                <div class="navbar-actions">
+                    <!-- Language -->
+                    <a href="index-ar.html" class="nav-action language-btn" aria-label="Switch to Arabic"
+                        title="Switch language">
+                        <i class="fa-solid fa-globe"></i>
+                        <span>AR</span>
+                    </a>
+                    <!-- Dark Mode -->
+                    <button class="nav-action theme-btn" id="themeToggle" type="button" aria-label="Toggle dark mode"
+                        title="Toggle dark mode">
+                        <i class="fa-solid fa-moon" id="themeIcon"></i>
+                    </button>
+                    <!-- Profile -->
+                    <a href="profile.html" class="nav-action profile-btn" aria-label="My Profile" title="My Profile">
+                        <i class="fa-solid fa-user"></i>
+                    </a>
+                    <!-- Booking Button for Desktop -->
+                    <a class="btn btn-royal btn-gold btn-book desktop-book-btn" href="#">
+                        Book your stay
+                    </a>
+                    <!-- Mobile Menu -->
+                    <button class="navbar-toggler in-res border-0 shadow-none" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false"
+                        aria-label="Toggle navigation">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
             </div>
-
-        </div>
-    </nav>
-</header>
+        </nav>
+    </header>
 <main class="Detail">
 
 <!-- ================= ROOM DETAILS HERO ================= -->

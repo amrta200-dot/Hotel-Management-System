@@ -1,0 +1,303 @@
+ :root {
+      --rh-dark: #1c2824;
+      --rh-dark-2: #243430;
+      --rh-gold: #c9a56e;
+      --rh-gold-dark: #b08d55;
+      --rh-cream: #f5f1e9;
+      --rh-text: #3d4541;
+      --rh-muted: #6f7773;
+      --rh-white: #ffffff;
+      --rh-border: #e7e1d6;
+      --font-serif: 'Cormorant Garamond', serif;
+      --font-sans: 'Inter', sans-serif;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      color: var(--rh-text);
+      background: var(--rh-cream);
+      font-weight: 400;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .serif {
+      font-family: var(--font-serif);
+      font-weight: 500;
+      color: var(--rh-dark);
+    }
+
+    a { text-decoration: none; }
+
+    .section-pad { padding: 96px 0; }
+
+    .eyebrow {
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--rh-muted);
+      font-weight: 500;
+    }
+
+    .section-title {
+      font-size: clamp(2.4rem, 4vw, 3.4rem);
+      line-height: 1.1;
+    }
+
+    /* ---------- Buttons ---------- */
+    .btn-gold {
+      background: var(--rh-gold);
+      color: var(--rh-dark);
+      border: none;
+      padding: 14px 30px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border-radius: 2px;
+      transition: background .3s ease, transform .3s ease;
+    }
+    .btn-gold:hover {
+      background: var(--rh-gold-dark);
+      color: var(--rh-white);
+      transform: translateY(-2px);
+    }
+
+    .btn-dark-rh {
+      background: var(--rh-dark);
+      color: var(--rh-white);
+      border: none;
+      padding: 14px 28px;
+      font-weight: 500;
+      border-radius: 2px;
+    }
+    .btn-dark-rh:hover { background: var(--rh-dark-2); color: var(--rh-white); }
+
+    .link-arrow {
+      color: var(--rh-dark);
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: gap .3s ease;
+    }
+    .link-arrow:hover { gap: 16px; color: var(--rh-dark); }
+
+    /* ---------- Navbar ---------- */
+    .navbar-rh {
+      background: var(--rh-dark);
+      padding: 18px 0;
+      position: absolute;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+    }
+    .brand-text {
+      font-family: var(--font-serif);
+      color: var(--rh-white);
+      font-size: 1.8rem;
+      letter-spacing: 0.04em;
+      line-height: 1;
+    }
+    .brand-sub {
+      display: block;
+      font-family: var(--font-sans);
+      font-size: 0.55rem;
+      letter-spacing: 0.3em;
+      color: var(--rh-gold);
+      margin-top: 4px;
+    }
+    .navbar-rh .nav-link {
+      color: rgba(255,255,255,.85);
+      font-size: 0.92rem;
+      padding: 8px 14px !important;
+      transition: color .3s;
+    }
+    .navbar-rh .nav-link:hover,
+    .navbar-rh .nav-link.active { color: var(--rh-gold); }
+
+    .icon-btn {
+      color: var(--rh-white);
+      font-size: 1.25rem;
+      background: none;
+      border: none;
+      padding: 6px;
+      transition: color .3s;
+    }
+    .icon-btn:hover { color: var(--rh-gold); }
+
+    .navbar-rh .btn-gold { padding: 12px 24px; }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      background:
+        linear-gradient(180deg, rgba(20,30,28,.55) 0%, rgba(20,30,28,.35) 45%, rgba(20,30,28,.6) 100%),
+        url('../Images/Evening\ at\ Royal\ Hotel.png') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      color: var(--rh-white);
+      padding-top: 90px;
+    }
+    .hero .eyebrow { color: rgba(255,255,255,.85); }
+    .hero h1 {
+      color: var(--rh-white);
+      font-size: clamp(3.5rem, 8vw, 6.5rem);
+      line-height: 1;
+      font-weight: 400;
+    }
+    .hero p.lead-text {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,.9);
+    }
+    .hero-meta {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 150px;
+      padding: 0 24px;
+      font-size: .8rem;
+      color: rgba(255,255,255,.85);
+    }
+    .stars { color: var(--rh-gold); letter-spacing: 2px; font-size: .8rem; }
+
+    /* ---------- Booking bar ---------- */
+    .booking-wrap {
+      margin-top: -90px;
+      position: relative;
+      z-index: 5;
+    }
+    .booking-bar {
+      background: var(--rh-cream);
+      box-shadow: 0 20px 50px rgba(0,0,0,.12);
+      padding: 28px 36px;
+      border-radius: 4px;
+    }
+    .booking-field label {
+      display: block;
+      font-size: .7rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--rh-muted);
+      margin-bottom: 8px;
+    }
+    .booking-field .value {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 1.05rem;
+      color: var(--rh-dark);
+      cursor: pointer;
+    }
+    .booking-field .value i { color: var(--rh-dark-2); font-size: 1.2rem; }
+    .booking-divider { border-left: 1px solid var(--rh-border); }
+
+    /* ---------- Rooms ---------- */
+    .rooms-section { padding-top: 110px; }
+    .room-card {
+      background: var(--rh-white);
+      border: none;
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 6px 24px rgba(0,0,0,.05);
+      transition: transform .4s ease, box-shadow .4s ease;
+      height: 100%;
+    }
+    .room-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 40px rgba(0,0,0,.1);
+    }
+    .room-img {
+      height: 260px;
+      background-size: cover;
+      background-position: center;
+      transition: transform .6s ease;
+    }
+    .room-card:hover .room-img { transform: scale(1.04); }
+    .room-body { padding: 28px 28px 30px; }
+    .room-meta {
+      font-size: .7rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--rh-muted);
+    }
+    .room-body h3 { font-size: 1.85rem; margin: 10px 0 12px; }
+    .room-body p { color: var(--rh-muted); font-size: .95rem; line-height: 1.7; }
+    .room-footer {
+      border-top: 1px solid var(--rh-border);
+      margin-top: 22px;
+      padding-top: 20px;
+    }
+    .price { font-family: var(--font-serif); font-size: 2rem; color: var(--rh-dark); font-weight: 600; }
+    .price small { font-family: var(--font-sans); font-size: .8rem; color: var(--rh-muted); }
+
+    /* ---------- Facilities ---------- */
+    .facilities-section { background: var(--rh-white); }
+    .facility-item { text-align: center; padding: 20px 10px; }
+    .facility-icon {
+      font-size: 2.2rem;
+      color: var(--rh-gold);
+      margin-bottom: 18px;
+      display: inline-block;
+    }
+    .facility-item h4 { font-size: 1.5rem; margin-bottom: 6px; }
+    .facility-item p { color: var(--rh-muted); font-size: .9rem; margin: 0; }
+
+    /* ---------- Offer ---------- */
+    .offer-section {
+      background: var(--rh-dark);
+      color: var(--rh-white);
+    }
+    .offer-img {
+      width: 100%;
+      height: 480px;
+      object-fit: cover;
+      border-radius: 4px;
+    }
+    .offer-section .eyebrow { color: var(--rh-gold); }
+    .offer-section h3 { color: var(--rh-white); }
+    .offer-section .big-title {
+      font-size: clamp(2.8rem, 5vw, 4.2rem);
+      line-height: 1.05;
+      color: var(--rh-white);
+    }
+    .offer-section p { color: rgba(255,255,255,.75); }
+
+    /* ---------- Footer ---------- */
+    .footer-rh {
+      background: var(--rh-cream);
+      padding: 70px 0 30px;
+    }
+    .footer-rh .brand-text { color: var(--rh-dark); }
+    .footer-rh .brand-sub { color: var(--rh-gold-dark); }
+    .footer-rh .footer-link {
+      color: var(--rh-text);
+      font-size: .92rem;
+      margin-right: 22px;
+      transition: color .3s;
+    }
+    .footer-rh .footer-link:hover { color: var(--rh-gold-dark); }
+    .footer-rh .footer-bottom {
+      border-top: 1px solid var(--rh-border);
+      margin-top: 50px;
+      padding-top: 24px;
+      font-size: .85rem;
+      color: var(--rh-muted);
+    }
+    .footer-rh .footer-bottom a { color: var(--rh-muted); margin-left: 22px; }
+    .footer-rh .footer-bottom a:hover { color: var(--rh-dark); }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 991px) {
+      .booking-divider { border-left: none; border-top: 1px solid var(--rh-border); padding-top: 20px; margin-top: 20px; }
+      .hero { min-height: 85vh; }
+      .hero-meta { display: none; }
+      .navbar-collapse {
+        background: var(--rh-dark);
+        padding: 20px;
+        margin-top: 12px;
+      }
+    }
+    @media (max-width: 575px) {
+      .booking-bar { padding: 22px; }
+      .section-pad { padding: 70px 0; }
+      .offer-img { height: 320px; }
+    }
