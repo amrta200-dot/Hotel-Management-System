@@ -1,0 +1,139 @@
+/* ===== Dark Mode ===== */
+
+/* 1) المتغيرات */
+html[data-theme="dark"] {
+  --rh-cream: #111a17;
+  --rh-card: #1a2622;
+  --rh-text: #d6d1c6;
+  --rh-muted: #9aa29d;
+  --rh-heading: #f5f1e9;
+  --rh-border: #2c3b36;
+  --rh-dark: #0b110e;
+  color-scheme: dark;
+}
+
+/* 2) الخلفيات الأساسية */
+html[data-theme="dark"] body {
+  background: var(--rh-cream);
+  color: var(--rh-text);
+}
+
+html[data-theme="dark"] section:not(.hero):not(.booking-wrap):not(.offer-section),
+html[data-theme="dark"] main,
+html[data-theme="dark"] article,
+html[data-theme="dark"] aside,
+html[data-theme="dark"] footer,
+html[data-theme="dark"] .bg-white,
+html[data-theme="dark"] .bg-light,
+html[data-theme="dark"] .bg-cream,
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .booking-bar,
+html[data-theme="dark"] .room-card,
+html[data-theme="dark"] .facilities-section {
+  background-color: var(--rh-card);
+  color: var(--rh-text);
+}
+
+html[data-theme="dark"] .hero,
+html[data-theme="dark"] .booking-wrap,
+html[data-theme="dark"] .booking-wrap section {
+  background-color: transparent;
+}
+
+html[data-theme="dark"] .offer-section {
+  background-color: var(--rh-dark);
+}
+
+html[data-theme="dark"] .footer-rh {
+  background-color: var(--rh-cream);
+}
+
+/* 3) النصوص */
+html[data-theme="dark"] :is(h1, h2, h3, h4, h5, h6, .serif, .section-title,
+  .price, .link-arrow, .facility-item h4, .room-body h3, .brand-text) {
+  color: var(--rh-heading);
+}
+
+html[data-theme="dark"] :is(p, span, li, label, small, strong, em, blockquote,
+  td, th, dt, dd, figcaption, legend, a) {
+  color: var(--rh-text);
+}
+
+html[data-theme="dark"] .text-muted,
+html[data-theme="dark"] .eyebrow,
+html[data-theme="dark"] .room-meta,
+html[data-theme="dark"] .room-body p,
+html[data-theme="dark"] .facility-item p {
+  color: var(--rh-muted) !important;
+}
+
+html[data-theme="dark"] .footer-rh .footer-link {
+  color: var(--rh-text);
+}
+
+html[data-theme="dark"] .footer-rh .footer-link:hover,
+html[data-theme="dark"] a:hover {
+  color: var(--rh-gold);
+}
+
+/* 4) الأزرار: تفضل بألوانها الأصلية */
+html[data-theme="dark"] .btn-gold,
+html[data-theme="dark"] .btn-gold:hover,
+html[data-theme="dark"] a.btn-gold {
+  color: var(--rh-dark);
+}
+
+html[data-theme="dark"] .btn-gold:hover {
+  color: var(--rh-white);
+}
+
+html[data-theme="dark"] .btn-dark-rh {
+  background: var(--rh-gold);
+  color: var(--rh-dark);
+}
+
+html[data-theme="dark"] .btn-dark-rh:hover {
+  background: var(--rh-gold-dark);
+  color: var(--rh-white);
+}
+
+html[data-theme="dark"] .navbar-rh .nav-link,
+html[data-theme="dark"] .hero *,
+html[data-theme="dark"] .offer-section .big-title,
+html[data-theme="dark"] .offer-section h3 {
+  color: revert;
+}
+
+/* 5) الحدود */
+html[data-theme="dark"] .room-footer,
+html[data-theme="dark"] .footer-rh .footer-bottom,
+html[data-theme="dark"] hr,
+html[data-theme="dark"] .table,
+html[data-theme="dark"] .table > :not(caption) > * > * {
+  border-color: var(--rh-border) !important;
+}
+
+/* 6) الفورم والـinputs */
+html[data-theme="dark"] input,
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea {
+  background-color: var(--rh-dark);
+  color: var(--rh-heading);
+  border-color: var(--rh-border);
+}
+
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder {
+  color: var(--rh-muted);
+}
+
+/* 7) زرار الـToggle */
+#themeToggle {
+  transition: color .3s ease, transform .3s ease;
+}
+#themeToggle:hover {
+  transform: rotate(15deg);
+}
+#themeToggle.is-dark {
+  color: var(--rh-gold);
+}
