@@ -1,0 +1,33 @@
+
+
+
+.card-title{
+    font-family: Cormorant Garamond !important;
+    font-weight: 400 !important;
+    line-height: 110% !important;
+    font-size: 34px !important;
+
+}
+.card-content{
+    color: #756B5D !important;
+    font-weight: 400 !important;
+    line-height: 155% !important;
+    font-size: 14px !important;
+}
+
+.service-btn{
+    color: #1C2925;
+    font-size: 13px;
+    line-height: 150%;
+    font-weight: 400;
+    padding: 10px 70px;
+    border: 1px solid #C5A46D;
+}
+.service-btn:hover{
+    border: 1px solid #C5A46D;
+}
+.book-p-Service{
+    line-height: 155%;
+    font-size: 14px;
+    font-weight: 400;
+}
