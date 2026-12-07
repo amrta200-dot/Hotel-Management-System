@@ -94,86 +94,309 @@ p {
     border-color: var(--gold);
 }
 
-/* ========== 4. Header / Navbar ========== */
+/* ========== HEADER / NAVBAR ========== */
+
 .site-header {
     background: var(--green);
     color: var(--white);
 }
+
 .site-header .navbar {
-    --bs-navbar-color: var(--white);
+    --bs-navbar-color: #ffffff;
     --bs-navbar-hover-color: var(--gold);
-    --bs-navbar-active-color: var(--white);
+    --bs-navbar-active-color: var(--gold);
     --bs-navbar-nav-link-padding-x: 0;
+
     min-height: 100px;
+    padding: 15px 0;
 }
+
 .site-header .container-fluid {
+    display: flex;
+    align-items: center;
     padding: 0 40px;
 }
+
+/* ========== LOGO ========== */
+
 .brand {
-    margin-right: 32px;
+    flex-shrink: 0;
+    margin: 0 35px 0 0;
     padding: 0;
 }
+
 .brand:hover {
     opacity: 0.85;
 }
+
 .brand-name {
     display: block;
     color: var(--gold);
+    font-family: var(--font-heading);
     font-size: 29px;
     line-height: 32px;
 }
+
 .brand-tagline {
     display: block;
-    color: var(--white);
+    color: #ffffff;
     font-size: 9px;
     letter-spacing: 0.24em;
     line-height: 14px;
 }
-.navbar-nav {
-    column-gap: 18px;
+
+/* ========== NAVIGATION LINKS ========== */
+
+.site-header .navbar-collapse {
+    flex-grow: 1;
+}
+
+.site-header .navbar-nav {
+    display: flex;
+    align-items: center;
+    gap: 22px;
     font-size: 13px;
 }
-.navbar-toggler {
-    padding-right: 0;
-    color: var(--white);
+
+.site-header .nav-link {
+    color: rgba(255, 255, 255, .85);
+    padding: 10px 0;
+    white-space: nowrap;
+    transition: 0.3s ease;
 }
+
+.site-header .nav-link:hover,
+.site-header .nav-link.active {
+    color: var(--gold);
+}
+
+/* ========== NAVBAR ACTIONS ========== */
+
+.navbar-actions {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    gap: 12px;
+}
+
+/* Language, Theme and Profile */
+
+.nav-action {
+    width: 40px;
+    height: 40px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    color: #ffffff;
+    background: #ffffff12;
+    border: 1px solid #ffffff35;
+    border-radius: 50%;
+
+    font-size: 15px;
+    cursor: pointer;
+    text-decoration: none;
+
+    transition: 0.3s ease;
+}
+
+.nav-action:hover {
+    color: var(--gold);
+    border-color: var(--gold);
+    background: #ffffff20;
+}
+
+.language-btn {
+    width: auto;
+    min-width: 55px;
+    padding: 0 10px;
+    border-radius: 25px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.profile-btn {
+    text-decoration: none;
+}
+
+/* ========== BOOKING BUTTON ========== */
+
 .btn-book {
-    width: 124px;
+    width: 130px;
+    min-height: 44px;
+    white-space: nowrap;
 }
+
+.mobile-book-btn {
+    display: none;
+}
+
+/* ========== MOBILE MENU BUTTON ========== */
+
 .in-res {
-    padding: 6px 3px !important;
+    display: none;
+    padding: 6px 9px !important;
     margin: 0 !important;
-    border: 1px solid white !important;
-    font-size: 22px;
+
+    border: 1px solid #ffffff50 !important;
     border-radius: 7px;
-    background: #ffffff1c;
+
+    background: #ffffff12;
+    color: #ffffff;
+
+    font-size: 22px;
 }
-/* Large screens: links start at the same point as the design */
+
+.in-res:hover {
+    color: var(--gold);
+    border-color: var(--gold) !important;
+}
+
+/* ========== DARK MODE HEADER ========== */
+
+body.dark-mode .site-header {
+    background: #101512;
+}
+
+body.dark-mode .nav-action {
+    background: #ffffff0d;
+    border-color: #ffffff30;
+}
+
+/* ========== LARGE SCREENS ========== */
+
 @media (min-width: 1200px) {
+
     .brand {
-        width: 338px;
-        margin-right: 0;
+        width: 270px;
+        margin-right: 25px;
     }
+
+    .site-header .navbar-nav {
+        gap: 25px;
+    }
+
+    .navbar-actions {
+        gap: 13px;
+    }
+
 }
-/* Tablets and mobiles: collapsed menu */
+
+/* ========== TABLETS AND MOBILE ========== */
+
 @media (max-width: 991.98px) {
+
     .site-header .navbar {
-        min-height: 0;
-        padding: 20px 0;
+        min-height: auto;
+        padding: 15px 0;
     }
-    .navbar-nav {
-        padding: 16px 0;
-    }
-}
-@media (max-width: 575.98px) {
+
     .site-header .container-fluid {
-        padding: 0 16px;
+        flex-wrap: wrap;
+        padding: 0 25px;
     }
+
+    /* Mobile order */
+    .brand {
+        order: 1;
+        margin: 0;
+    }
+
+    .navbar-actions {
+        order: 2;
+        margin-left: auto;
+        gap: 9px;
+    }
+
+    .site-header .navbar-collapse {
+        order: 3;
+        flex-basis: 100%;
+        width: 100%;
+        padding-top: 12px;
+    }
+
+    /* Show menu icon */
+    .in-res {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* Navigation links */
+    .site-header .navbar-nav {
+        align-items: stretch;
+        gap: 0;
+        padding: 10px 0;
+    }
+
+    .site-header .nav-link {
+        padding: 12px 5px;
+        border-bottom: 1px solid #ffffff15;
+    }
+
+    /* Hide desktop booking */
+    .desktop-book-btn {
+        display: none;
+    }
+
+    /* Show booking inside expanded menu */
+    .mobile-book-btn {
+        display: flex;
+        width: 100%;
+        margin: 10px 0 5px;
+    }
+
+}
+
+/* ========== SMALL MOBILE ========== */
+
+@media (max-width: 575.98px) {
+
+    .site-header .container-fluid {
+        padding: 0 14px;
+    }
+
     .brand-name {
-        font-size: 24px;
+        font-size: 23px;
+        line-height: 27px;
     }
+
     .brand-tagline {
-        font-size: 8px;
+        font-size: 7px;
+        letter-spacing: 0.18em;
+    }
+
+    .navbar-actions {
+        gap: 6px;
+    }
+
+    .nav-action {
+        width: 35px;
+        height: 35px;
+        font-size: 13px;
+    }
+
+    .language-btn {
+        width: auto;
+        min-width: 43px;
+        padding: 0 8px;
+        font-size: 11px;
+    }
+
+    .in-res {
+        font-size: 19px;
+        padding: 5px 8px !important;
+    }
+    .brand-text{
+        font-size: 18px !important;
+    }
+    .brand-sub{
+        font-size: 7px  !important;
+    }
+    .ghhgg{
+        font-size: 16px !important;
     }
 }
 /* ========== 5. Login section ========== */
@@ -442,11 +665,11 @@ p {
     }
 
     .brand-name {
-        font-size: 24px;
+        font-size: 18px;
     }
 
     .brand-tagline {
-        font-size: 8px;
+        font-size: 7px;
     }
 
     .main-nav {

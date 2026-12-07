@@ -4,49 +4,142 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - Royal Hotel</title>
+    <title>Signup - Royal Hotel</title>
     <link rel="stylesheet" href="CSS/all.min.css">
     <link rel="stylesheet" href="CSS/bootstrap.min.css">
     <link rel="stylesheet" href="CSS/main.css">
     <link rel="stylesheet" href="CSS/login.css">
+    <link rel="stylesheet" href="CSS/Home.css" >
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"> 
 </head>
 
 <body>
 
-    <!-- ========== Header ========== -->
-<header class="site-header">
-    <nav class="navbar navbar-expand-lg" aria-label="Main navigation">
-        <div class="container-fluid">
 
-            <a class="navbar-brand brand" href="#">
-                <span class="brand-name">ROYAL HOTEL</span>
-                <span class="brand-tagline">LONDON &nbsp;·&nbsp; EST. 1924</span>
-            </a>
+<!-- Help Button -->
+<button id="helpButton" class="help-button" type="button"
+        aria-label="Help" aria-expanded="false">
+    i
+</button>
 
-            <!-- Mobile menu button (uses Bootstrap JS) -->
-            <button class="in-res navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse"
-                data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false"
-                aria-label="Toggle navigation">
-                <i class="fa-solid fa-bars" aria-hidden="true"></i>
-            </button>
+<!-- Help Form -->
+<div id="helpPanel" class="help-panel" aria-hidden="true">
 
-            <div class="collapse navbar-collapse" id="mainNavbar">
-                <ul class="navbar-nav me-auto">
-                    <li class="nav-item"><a class="nav-link" href="#">About us</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#">Rooms</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#">Services</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#">Offers</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#">Contact</a></li>
-                    <li class="nav-item"><a class="nav-link active" href="index.html" aria-current="page">Sign in</a></li>
-                </ul>
-
-                <a class="btn btn-royal btn-gold btn-book" href="#">Book your stay</a>
-            </div>
-
+    <div class="help-header">
+        <div>
+            <h3>How can we help?</h3>
+            <p>Send us your question or complaint</p>
         </div>
-    </nav>
-</header>
+
+        <button id="closeHelp" class="close-help" type="button"
+                aria-label="Close">
+            &times;
+        </button>
+    </div>
+
+    <form id="helpForm">
+
+        <label for="helpName">Your Name</label>
+        <input type="text" id="helpName" placeholder="Enter your name" required>
+
+        <label for="helpEmail">Email Address</label>
+        <input type="email" id="helpEmail" placeholder="Enter your email" required>
+
+        <label for="helpType">Request Type</label>
+        <select id="helpType" required>
+            <option value="">Choose request type</option>
+            <option value="Help">Help</option>
+            <option value="Complaint">Complaint</option>
+            <option value="Inquiry">Inquiry</option>
+            <option value="Other">Other</option>
+        </select>
+
+        <label for="helpMessage">Your Message</label>
+        <textarea id="helpMessage" rows="4"
+                  placeholder="Write your message here..." required></textarea>
+
+        <button type="submit" class="send-help">
+            Send Message
+        </button>
+
+        <p id="helpSuccess" class="help-success" role="status">
+            Your message has been saved successfully!
+        </p>
+
+    </form>
+</div>
+
+
+    <!-- ========== Header ========== -->
+    <header class="site-header">
+        <nav class="navbar navbar-expand-lg" aria-label="Main navigation">
+            <div class="container-fluid">
+                <a class="navbar-brand d-flex align-items-center gap-2" href="#">
+                    <i class="bi bi-flower1 ghhgg" style="color: var(--rh-gold); font-size: 1.8rem;"></i>
+                    <div>
+                        <span class="brand-text">ROYAL HOTEL</span>
+                        <span class="brand-sub">LUXURY &amp; LIFESTYLE</span>
+                    </div>
+                </a>
+                <!-- Navigation Links -->
+                <div class="collapse navbar-collapse" id="mainNavbar">
+                    <ul class="navbar-nav mx-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="Home.html">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="Room.html">Rooms</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">Services</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="Offer.html">Offers</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html">Login</a>
+                        </li>
+                    </ul>
+                    <!-- Booking Button for Mobile -->
+                    <a class="btn btn-royal btn-gold mobile-book-btn" href="#">
+                        Book your stay
+                    </a>
+                </div>
+                <!-- Navbar Actions -->
+                <div class="navbar-actions">
+                    <!-- Language -->
+                    <a href="index-ar.html" class="nav-action language-btn" aria-label="Switch to Arabic"
+                        title="Switch language">
+                        <i class="fa-solid fa-globe"></i>
+                        <span>AR</span>
+                    </a>
+                    <!-- Dark Mode -->
+                    <button class="nav-action theme-btn" id="themeToggle" type="button" aria-label="Toggle dark mode"
+                        title="Toggle dark mode">
+                        <i class="fa-solid fa-moon" id="themeIcon"></i>
+                    </button>
+                    <!-- Profile -->
+                    <a href="profile.html" class="nav-action profile-btn" aria-label="My Profile" title="My Profile">
+                        <i class="fa-solid fa-user"></i>
+                    </a>
+                    <!-- Booking Button for Desktop -->
+                    <a class="btn btn-royal btn-gold btn-book desktop-book-btn" href="#">
+                        Book your stay
+                    </a>
+                    <!-- Mobile Menu -->
+                    <button class="navbar-toggler in-res border-0 shadow-none" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false"
+                        aria-label="Toggle navigation">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
 
     <!-- ========== Main content ========== -->
     <main class="login-section">
@@ -56,48 +149,49 @@
                 <!-- Welcome image and text -->
                 <section class="col-lg-6">
                     <div class="imge">
-                    <img class="img-fluid w-100 welcome-image" src="Images/Img/Executive.png" 
-                        alt="Royal Hotel suite with a green velvet bed, a seating area and a crystal chandelier">
+                        <img class="img-fluid w-100 welcome-image" src="Images/Img/Executive.png"
+                            alt="Royal Hotel suite with a green velvet bed, a seating area and a crystal chandelier">
                     </div>
                     <h2 class="welcome-title">A familiar welcome.<br>Every time you return.</h2>
                     <p class="welcome-text">Your stays, your preferences, your own little corner of Royal.</p>
                 </section>
 
-<!-- Sign Up form -->
-<section class="col-lg-6">
-    <div class="login-card">
-        <h1 class="login-title">Create your account.</h1>
-        <p class="login-subtitle">Sign up to discover your perfect stay and save your favorite rooms.</p>
+                <!-- Sign Up form -->
+                <section class="col-lg-6">
+                    <div class="login-card">
+                        <h1 class="login-title">Create your account.</h1>
+                        <p class="login-subtitle">Sign up to discover your perfect stay and save your favorite rooms.
+                        </p>
 
-        <form action="#" method="post">
+                        <form action="#" method="post">
 
-            <div class="form-group">
-                <label class="form-label" for="name">Full Name</label>
-                <input class="form-control" type="text" id="name" name="name"
-                    placeholder="Enter your full name" autocomplete="name" required>
-            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="name">Full Name</label>
+                                <input class="form-control" type="text" id="name" name="name"
+                                    placeholder="Enter your full name" autocomplete="name" required>
+                            </div>
 
-            <div class="form-group">
-                <label class="form-label" for="email">Email address</label>
-                <input class="form-control" type="email" id="email" name="email"
-                    placeholder="you@example.com" autocomplete="email" required>
-            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="email">Email address</label>
+                                <input class="form-control" type="email" id="email" name="email"
+                                    placeholder="you@example.com" autocomplete="email" required>
+                            </div>
 
-            <div class="form-group">
-                <label class="form-label" for="password">Create Password</label>
-                <div class="password-field">
-                    <input class="form-control" type="password" id="password" name="password"
-                        placeholder="Create a strong password" autocomplete="new-password" required>
-                </div>
-            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="password">Create Password</label>
+                                <div class="password-field">
+                                    <input class="form-control" type="password" id="password" name="password"
+                                        placeholder="Create a strong password" autocomplete="new-password" required>
+                                </div>
+                            </div>
 
-            <button class="btn btn-royal btn-green w-100" type="submit">Create Account</button>
+                            <button class="btn btn-royal btn-green w-100" type="submit">Create Account</button>
 
-        </form>
+                        </form>
 
-        <p class="privacy-note">Your information stays private and secure.</p>
-    </div>
-</section>
+                        <p class="privacy-note">Your information stays private and secure.</p>
+                    </div>
+                </section>
 
             </div>
         </div>
@@ -121,7 +215,7 @@
     </footer>
 
     <script src="JS/bootstrap.bundle.min.js"></script>
-    <script src="JS/main.js"></script>
+    <script src="JS/Amr.js"></script>
 </body>
 
 </html>
