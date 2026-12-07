@@ -1,4 +1,3 @@
-
 // Get Elements
 let helpButton = document.getElementById("helpButton");
 let helpPanel = document.getElementById("helpPanel");
@@ -46,13 +45,13 @@ helpForm.onsubmit = function (e) {
     };
 
     // Get Old Requests
-    let requests = JSON.parse(localStorage.getItem("helpRequests")) || [];
+    let requests = JSON.parse(localStorage.getItem(STORAGE_KEYS.helpRequests)) || [];
 
     // Add New Request
     requests.push(newRequest);
 
     // Save Requests
-    localStorage.setItem("helpRequests", JSON.stringify(requests));
+    localStorage.setItem(STORAGE_KEYS.helpRequests, JSON.stringify(requests));
 
     // Show Success Message
     alert("Your message has been sent successfully!");

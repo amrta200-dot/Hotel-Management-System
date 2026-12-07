@@ -1,0 +1,214 @@
+:root {
+  --green: #1c2925;
+  --gold: #c5a46d;
+  --cream: #f5f0e8;
+  --taupe: #756b5d;
+  --rh-gold: #c9a56e;
+    --rh-white: #ffffff;
+          --font-serif: 'Cormorant Garamond', serif;
+
+  --bs-body-font-family: "Inter", system-ui, sans-serif;
+  --bs-body-bg: var(--cream);
+  --bs-body-color: var(--green);
+  --bs-link-color: var(--green);
+}
+.brand-sub {
+      display: block;
+      font-family: var(--font-sans);
+      font-size: 0.55rem;
+      letter-spacing: 0.3em;
+      color: var(--rh-gold);
+      margin-top: 4px;
+    }
+body {
+  font-size: 0.9375rem;
+}
+h1,
+h2,
+h3,
+h4,
+.serif {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 400;
+  line-height: 1.1;
+}
+h1 {
+  font-size: clamp(2.25rem, 6vw, 3.5rem);
+}
+h2 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+.small-label {
+  font-size: 0.75rem;
+  color: var(--taupe);
+  letter-spacing: 0.02em;
+}
+.text-taupe {
+  color: var(--taupe);
+}
+.text-gold {
+  color: var(--gold);
+}
+
+ .brand-text {
+      font-family: var(--font-serif);
+      color: var(--rh-white);
+      font-size: 1.8rem;
+      letter-spacing: 0.04em;
+      line-height: 1;
+    }
+.btn-gold {
+  background: var(--gold);
+  color: var(--green);
+  border-radius: 0;
+  font-size: 0.8rem;
+  padding: 0.7rem 1.4rem;
+}
+.btn-gold:hover {
+  background: #d3b680;
+  color: var(--green);
+}
+.btn-dark-royal {
+  background: var(--green);
+  color: #fff;
+  border-radius: 0;
+  font-size: 0.8rem;
+  padding: 0.8rem 1.25rem;
+}
+.btn-dark-royal:hover {
+  background: #2a3d37;
+  color: #fff;
+}
+.btn-outline-gold {
+  border: 1px solid var(--gold);
+  color: var(--green);
+  border-radius: 0;
+  font-size: 0.8rem;
+  padding: 0.8rem 1.25rem;
+  background: #fff;
+}
+.btn-outline-gold:hover {
+  background: var(--gold);
+  color: var(--green);
+}
+.btn:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+.panel {
+  background: #fff;
+  padding: clamp(1.25rem, 4vw, 2rem);
+}
+.band {
+  background: var(--green);
+  color: #fff;
+}
+.band .serif {
+  font-size: clamp(1.6rem, 4vw, 2.25rem);
+}
+.band a {
+  color: #fff;
+  text-decoration: none;
+}
+.site-footer {
+  background: var(--green);
+  color: #fff;
+  font-size: 0.75rem;
+}
+.site-footer .brand {
+  font-family: "Cormorant Garamond", serif;
+  color: var(--gold);
+  font-size: 1.5rem;
+}
+.site-footer a {
+  color: #fff;
+  text-decoration: none;
+  margin-right: 1rem;
+}
+.site-footer a:hover {
+  color: var(--gold);
+}
+.site-footer .tag {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.4rem;
+}
+/* confirmation */
+.stay-img {
+  width: 100%;
+  aspect-ratio: 3/2;
+  object-fit: cover;
+}
+.row-price {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.detail dt {
+  font-size: 0.7rem;
+  color: var(--taupe);
+  font-weight: 400;
+  margin-top: 1rem;
+}
+.detail dd {
+  margin: 0.25rem 0 0;
+}
+/* favourites */
+.account-nav {
+  background: var(--green);
+  padding: 1.25rem;
+}
+.account-nav .who {
+  color: var(--gold);
+  font-size: 0.7rem;
+}
+.account-nav .nav-link {
+  color: #fff;
+  font-size: 0.8rem;
+  padding: 0.7rem 1rem;
+  border-radius: 0;
+  white-space: nowrap;
+}
+.account-nav .nav-link.active {
+  background: #3a4d46;
+  color: var(--gold);
+}
+.account-nav .nav-link:hover {
+  color: var(--gold);
+}
+@media (max-width: 991.98px) {
+  .account-nav .nav {
+    flex-direction: row !important;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+  }
+}
+.fav-card {
+  background: #fff;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.fav-card img {
+  width: 100%;
+  aspect-ratio: 3/2;
+  object-fit: cover;
+}
+.fav-card .body {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.fav-card .btn {
+  margin-top: auto;
+}
+.fav-card h3 {
+  font-size: 1.75rem;
+}
+.remove-link {
+  font-size: 0.75rem;
+  color: var(--taupe);
+  margin-top: 0.75rem;
+  display: inline-block;
+}

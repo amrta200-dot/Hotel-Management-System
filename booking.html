@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Reservation confirmed · Royal Hotel</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Inter:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+      <link rel="stylesheet" href="CSS/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="CSS/login.css">
+    <link rel="stylesheet" href="CSS/bookingfav.css">
+    <link rel="stylesheet" href="CSS/usermenu.css">
+    <script src="JS/auth.js"></script>
+    <script>requireAuth();</script>
+</head>
+  <body>
+  <header class="site-header">
+<nav class="navbar navbar-expand-lg" aria-label="Main navigation">
+            <div class="container-fluid">
+                <a class="navbar-brand d-flex align-items-center gap-2" href="#">
+                    <i class="bi bi-flower1 ghhgg" style="color: var(--rh-gold); font-size: 1.8rem;"></i>
+                    <div>
+                        <span class="brand-text">ROYAL HOTEL</span>
+                        <span class="brand-sub">LUXURY &amp; LIFESTYLE</span>
+                    </div>
+                </a>
+                <!-- Navigation Links -->
+                <div class="collapse navbar-collapse" id="mainNavbar">
+                    <ul class="navbar-nav mx-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="Home.html">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="Room.html">Rooms</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">Services</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="Offer.html">Offers</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="login.html">Login</a>
+                        </li>
+                    </ul>
+                    <!-- Booking Button for Mobile -->
+                    <a class="btn btn-royal btn-gold mobile-book-btn" href="#">
+                        Book your stay
+                    </a>
+                </div>
+                <!-- Navbar Actions -->
+                <div class="navbar-actions">
+                    <!-- Language -->
+                    <a href="index-ar.html" class="nav-action language-btn" aria-label="Switch to Arabic"
+                        title="Switch language">
+                        <i class="fa-solid fa-globe"></i>
+                        <span>AR</span>
+                    </a>
+                    <!-- Dark Mode -->
+                    <button class="nav-action theme-btn" id="themeToggle" type="button" aria-label="Toggle dark mode"
+                        title="Toggle dark mode">
+                        <i class="fa-solid fa-moon" id="themeIcon"></i>
+                    </button>
+                    <!-- Profile -->
+                   <!-- Profile / User Menu -->
+<div class="user-menu" id="userMenu">
+    <button type="button" class="nav-action profile-btn" id="userMenuBtn"
+        aria-label="User menu" aria-haspopup="true" aria-expanded="false" title="Account">
+        <i class="fa-solid fa-user"></i>
+    </button>
+    <ul class="user-dropdown" id="userDropdown" role="menu" aria-labelledby="userMenuBtn"></ul>
+</div>
+                    <!-- Booking Button for Desktop -->
+                    <a class="btn btn-royal btn-gold btn-book desktop-book-btn" href="#">
+                        Book your stay
+                    </a>
+                    <!-- Mobile Menu -->
+                    <button class="navbar-toggler in-res border-0 shadow-none" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false"
+                        aria-label="Toggle navigation">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </nav>
+</header>
+    <main class="container-xl py-4 py-lg-5">
+      <section class="panel mb-4">
+        <p class="small-label mb-3">
+          <span class="text-gold">✓</span> Reservation confirmed
+        </p>
+        <h1 class="mb-3">Your Royal stay awaits.</h1>
+        <p class="mb-1">
+          Thank you, Alex. We look forward to welcoming you to London.<br />A
+          confirmation has been sent to alex.morgan@email.com.
+        </p>
+        <p class="small-label text-break mt-3 mb-0">
+          Booking reference · <span class="text-body">RH-2026-08142</span>
+        </p>
+      </section>
+      <div class="row g-4">
+        <section class="col-lg-6">
+          <div class="panel h-100">
+            <img
+              class="stay-img mb-3"
+              src="Images/Img/Standard.png"
+              alt="Deluxe Room with garden view"
+            />
+            <h2 class="mb-3">Your Royal stay</h2>
+            <p class="fw-medium mb-3">Deluxe Room · Garden view</p>
+            <p class="text-taupe small mb-4">
+              18–21 December 2026<br />3 nights · 2 adults · 1 room
+            </p>
+            <div class="row-price small mb-2">
+              <span>£285 × 3 nights</span><span>£855.00</span>
+            </div>
+            <div class="row-price small mb-2 text-taupe">
+              <span>Taxes &amp; service (10%)</span><span>£85.50</span>
+            </div>
+            <div class="row-price small border-top pt-2 mb-3">
+              <span>Total (GBP)</span><strong class="fw-medium">£940.50</strong>
+            </div>
+            <p class="small-label mb-0">
+              Flexible rate · Breakfast included<br />Free cancellation until 15
+              Dec 2026.
+            </p>
+          </div>
+        </section>
+        <section class="col-lg-6">
+          <div class="panel h-100">
+            <h2 class="mb-2">All the details, taken care of.</h2>
+            <dl class="detail mb-4">
+              <dt>Lead guest</dt>
+              <dd>Alex Morgan</dd>
+              <dt>Arrival</dt>
+              <dd>18 Dec 2026 · From 3:00 PM</dd>
+              <dt>Departure</dt>
+              <dd>21 Dec 2026 · By 11:00 AM</dd>
+              <dt>Payment</dt>
+              <dd>£940.50 · Pay at the hotel</dd>
+            </dl>
+            <h2 class="mb-2">Finding us</h2>
+            <p class="small text-taupe mb-4">
+              24 Royal Crescent, Kensington<br />London W8 5RF, United
+              Kingdom<br />+44 (0)20 7946 0850
+            </p>
+            <div class="d-grid gap-3 col-sm-8 col-lg-9 px-0">
+              <a href="#" class="btn btn-dark-royal">View my booking</a
+              ><a href="#" class="btn btn-outline-gold"
+                >Download confirmation</a
+              >
+            </div>
+            <p class="small-label mt-3 mb-0">
+              Free cancellation until 15 Dec 2026. After this date, the first
+              night is charged.
+            </p>
+          </div>
+        </section>
+      </div>
+    </main>
+    <section class="band py-5">
+      <div class="container-xl">
+        <h2 class="serif mb-3">Make your arrival effortless.</h2>
+        <p class="mb-1">
+          Airport transfers, dinner reservations or a thoughtful surprise.
+        </p>
+        <a href="mailto:concierge@royalhotel.com">concierge@royalhotel.com</a>
+      </div>
+    </section>
+    <footer class="site-footer py-5">
+      <div class="container-xl">
+        <div class="brand">ROYAL HOTEL</div>
+        <div class="tag mb-2">A place to arrive. A feeling to return to.</div>
+        <p class="mb-2">
+          24 Royal Crescent, Kensington, London W8 5RF<br />+44 (0)20 7946 0850
+          · reservations@royalhotel.com
+        </p>
+        <p class="mb-2">
+          <a href="#">Our story</a><a href="#">Rooms &amp; suites</a
+          ><a href="#">Contact us</a>
+        </p>
+        <p class="mb-0 text-white-50">
+          © 2026 Royal Hotel &nbsp;
+          <a href="#" class="text-white-50">Privacy policy</a
+          ><a href="#" class="text-white-50">Terms &amp; conditions</a>
+        </p>
+      </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="JS/user-menu.js"></script>
+  </body>
+</html>

@@ -15,6 +15,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"> 
+    <script src="JS/auth.js"></script>
+    <script>requireAuth();</script>
 </head>
 <body>
 
@@ -100,7 +102,7 @@
                             <a class="nav-link" href="Offer.html">Offers</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="index.html">Login</a>
+                            <a class="nav-link" href="login.html">Login</a>
                         </li>
                     </ul>
                     <!-- Booking Button for Mobile -->
@@ -122,9 +124,14 @@
                         <i class="fa-solid fa-moon" id="themeIcon"></i>
                     </button>
                     <!-- Profile -->
-                    <a href="profile.html" class="nav-action profile-btn" aria-label="My Profile" title="My Profile">
-                        <i class="fa-solid fa-user"></i>
-                    </a>
+                   <!-- Profile / User Menu -->
+<div class="user-menu" id="userMenu">
+    <button type="button" class="nav-action profile-btn" id="userMenuBtn"
+        aria-label="User menu" aria-haspopup="true" aria-expanded="false" title="Account">
+        <i class="fa-solid fa-user"></i>
+    </button>
+    <ul class="user-dropdown" id="userDropdown" role="menu" aria-labelledby="userMenuBtn"></ul>
+</div>
                     <!-- Booking Button for Desktop -->
                     <a class="btn btn-royal btn-gold btn-book desktop-book-btn" href="#">
                         Book your stay
@@ -204,7 +211,7 @@
           <p class="text-muted mb-0">Thoughtfully designed spaces. Effortlessly memorable stays.</p>
         </div>
         <div class="col-lg-4 text-lg-end mt-4 mt-lg-0">
-          <a href="Rooms.html" class="link-arrow">View All Rooms <i class="bi bi-arrow-right"></i></a>
+          <a href="Room.html" class="link-arrow">View All Rooms <i class="bi bi-arrow-right"></i></a>
         </div>
       </div>
 
@@ -219,7 +226,7 @@
               <p>A serene retreat with plush bedding, warm interiors and every comfort you need.</p>
               <div class="room-footer d-flex justify-content-between align-items-center">
                 <div class="price">$120 <small>/ night</small></div>
-                <a href="room-standard.html" class="btn btn-gold btn-sm px-4">Book Now</a>
+                <a href="Detail-Standard-Room.html" class="btn btn-gold btn-sm px-4">Book Now</a>
               </div>
             </div>
           </div>
@@ -235,7 +242,7 @@
               <p>An elevated escape with generous space, refined details and beautiful views.</p>
               <div class="room-footer d-flex justify-content-between align-items-center">
                 <div class="price">$180 <small>/ night</small></div>
-                <a href="room-deluxe.html" class="btn btn-gold btn-sm px-4">Book Now</a>
+                <a href="Detail-Deluxe-Room.html" class="btn btn-gold btn-sm px-4">Book Now</a>
               </div>
             </div>
           </div>
@@ -251,7 +258,7 @@
               <p>Your private sanctuary, with a spacious living area and exceptional comforts.</p>
               <div class="room-footer d-flex justify-content-between align-items-center">
                 <div class="price">$250 <small>/ night</small></div>
-                <a href="room-suite.html" class="btn btn-gold btn-sm px-4">Book Now</a>
+                <a href="Detail-Executive-Room.html" class="btn btn-gold btn-sm px-4">Book Now</a>
               </div>
             </div>
           </div>
@@ -321,7 +328,7 @@
           <h2 class="big-title mb-4">Get 30% OFF<br>on your next stay</h2>
           <p class="mb-2">Make time for something extraordinary.</p>
           <p class="mb-4">Your next unforgettable getaway starts here.</p>
-          <a href="offers.html" class="btn btn-gold">Grab the Offer</a>
+          <a href="Offer.html" class="btn btn-gold">Grab the Offer</a>
         </div>
       </div>
     </div>
@@ -344,9 +351,9 @@
         <div class="col-lg-4">
           <p class="eyebrow mb-3">Explore</p>
           <a href="about.html" class="footer-link">About</a>
-          <a href="rooms.html" class="footer-link">Rooms</a>
+          <a href="Room.html" class="footer-link">Rooms</a>
           <a href="services.html" class="footer-link">Services</a>
-          <a href="offers.html" class="footer-link">Offers</a>
+          <a href="Offer.html" class="footer-link">Offers</a>
           <a href="contact.html" class="footer-link">Contact</a>
         </div>
 
@@ -368,7 +375,8 @@
   </footer>
 
   <!-- Bootstrap JS -->
-      <script src="JS/bootstrap.bundle.min.js"></script>
-    <script src="JS/Amr.js"></script>
+     <script src="JS/bootstrap.bundle.min.js"></script>
+<script src="JS/Amr.js"></script>
+<script src="JS/user-menu.js"></script>
 </body>
 </html>
