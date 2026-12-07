@@ -1,0 +1,874 @@
+
+/* ==========================================
+   ROYAL HOTEL - PROFILE PAGE
+========================================== */
+
+.profile-page {
+    background: #F5F0E7;
+    padding: 0 0 70px;
+    color: #1C2C27;
+    font-family: 'Inter', sans-serif;
+}
+
+.profile-page h1,
+.profile-page h2,
+.profile-page h3 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+}
+
+
+/* ==========================================
+   PROFILE HERO
+========================================== */
+
+.profile-hero {
+    padding: 35px 0 30px;
+}
+
+.profile-hero .container,
+.profile-dashboard {
+    max-width: 1210px;
+}
+
+.profile-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    font-size: 12px;
+    color: #8B8173;
+}
+
+.profile-breadcrumb a {
+    color: #8B8173;
+    text-decoration: none;
+    transition: .3s;
+}
+
+.profile-breadcrumb a:hover {
+    color: #C9A56E;
+}
+
+.profile-title .profile-subtitle {
+    display: block;
+    color: #9A896F;
+    /* font-size: 10px; */
+    font-weight: 600;
+    letter-spacing: 3px;
+    margin-bottom: 8px;
+}
+
+.profile-title h1 {
+    font-size: 46px;
+    color: #1C2C27;
+    margin: 0 0 7px;
+}
+
+.profile-title p {
+    color: #8B8173;
+    font-size: 14px;
+    margin: 0;
+}
+
+
+/* ==========================================
+   SIDEBAR
+========================================== */
+
+.profile-sidebar {
+    /* height: 100%; */
+    min-height: 650px;
+    background: #EEE7DB;
+    border: 1px solid #E5DED2;
+    border-radius: 5px;
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* User information */
+
+.sidebar-user {
+    text-align: center;
+    padding-bottom: 28px;
+    border-bottom: 1px solid #DAD1C3;
+}
+
+.sidebar-avatar {
+    width: 100px;
+    height: 100px;
+    margin: 0 auto 15px;
+    padding: 5px;
+    border: 1px solid #C9A56E;
+    border-radius: 50%;
+}
+
+.sidebar-avatar img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.sidebar-user h3 {
+    font-size: 20px;
+    margin: 0 0 5px;
+}
+
+.sidebar-user p {
+    font-size: 11px;
+    color: #8B8173;
+    margin-bottom: 13px;
+    overflow-wrap: anywhere;
+}
+
+.member-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    background: rgba(201, 165, 110, .13);
+    color: #94764A;
+    border: 1px solid rgba(201, 165, 110, .35);
+    font-size: 10px;
+    letter-spacing: .5px;
+}
+
+
+/* Navigation */
+
+.profile-navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding-top: 27px;
+}
+
+.nav-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: #9A896F;
+    margin: 0 0 12px 12px;
+}
+
+.profile-nav-link {
+    min-height: 46px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 13px;
+    color: #45534A;
+    text-decoration: none;
+    font-size: 13px;
+    transition: .3s ease;
+    border-radius: 3px;
+}
+
+.profile-nav-link > i:first-child {
+    font-size: 17px;
+}
+
+.profile-nav-link > span {
+    flex: 1;
+}
+
+.profile-nav-link > i:last-child {
+    font-size: 11px;
+    opacity: 0;
+    transition: .3s;
+}
+
+.profile-nav-link:hover,
+.profile-nav-link.active {
+    background: #1C2C27;
+    color: #FFFFFF;
+}
+
+.profile-nav-link:hover > i:last-child,
+.profile-nav-link.active > i:last-child {
+    opacity: 1;
+}
+
+
+/* Logout */
+
+.sidebar-logout {
+    margin-top: auto;
+    padding-top: 22px;
+    border-top: 1px solid #DAD1C3;
+}
+
+.sidebar-logout a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 12px;
+    color: #665E53;
+    font-size: 13px;
+    text-decoration: none;
+    transition: .3s;
+}
+
+.sidebar-logout a:hover {
+    color: #A66C52;
+}
+
+.sidebar-logout i {
+    font-size: 17px;
+}
+
+
+/* Sidebar decoration */
+
+.sidebar-decoration {
+    background: #E5DCCF;
+    padding: 16px;
+    margin-top: 22px;
+    text-align: center;
+    color: #8B8173;
+}
+
+.sidebar-decoration i {
+    color: #C9A56E;
+    font-size: 19px;
+}
+
+.sidebar-decoration p {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    line-height: 1.5;
+    margin: 8px 0 0;
+}
+
+
+/* ==========================================
+   MAIN CONTENT CARDS
+========================================== */
+
+.profile-card {
+    background: #FCFAF6;
+    border: 1px solid #E9E1D6;
+    border-radius: 5px;
+    padding: 27px;
+    margin-bottom: 20px;
+    box-shadow: 0 5px 20px rgba(28, 44, 39, .025);
+}
+
+.profile-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 27px;
+}
+
+.card-subtitle {
+    display: block;
+    color: #A18D6D;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    margin-bottom: 6px;
+}
+
+.profile-card-header h2 {
+    color: #1C2C27;
+    font-size: 25px;
+    margin: 0;
+}
+
+
+/* Edit button */
+
+.edit-profile-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 15px;
+    border: 1px solid #1C2C27;
+    background: transparent;
+    color: #1C2C27;
+    font-size: 12px;
+    transition: .3s;
+}
+
+.edit-profile-btn:hover {
+    background: #1C2C27;
+    color: white;
+}
+
+
+/* ==========================================
+   PERSONAL INFORMATION
+========================================== */
+
+.personal-content {
+    display: grid;
+    grid-template-columns: 125px minmax(0, 1fr);
+    align-items: center;
+    gap: 28px;
+}
+
+.profile-image-wrapper {
+    text-align: center;
+}
+
+.profile-image {
+    width: 120px;
+    height: 120px;
+    padding: 5px;
+    border: 1px solid #D9C8A9;
+    border-radius: 50%;
+    position: relative;
+}
+
+.profile-image img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.change-picture-btn {
+    width: 36px;
+    height: 36px;
+    position: absolute;
+    right: -4px;
+    top: -3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #C9A56E;
+    border-radius: 50%;
+    background: #FCFAF6;
+    color: #1C2C27;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.change-picture-btn:hover {
+    background: #1C2C27;
+    color: white;
+    transform: scale(1.08);
+}
+
+.photo-hint {
+    display: block;
+    font-size: 10px;
+    color: #9A896F;
+    margin-top: 13px;
+}
+
+
+/* Form */
+
+.profile-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    min-width: 0;
+}
+
+.profile-input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.profile-input-group label {
+    color: #4C554D;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.profile-input-group input,
+.profile-input-group select {
+    width: 100%;
+    height: 44px;
+    padding: 0 13px;
+    border: 1px solid #DED8CE;
+    background: #FCFAF6;
+    border-radius: 2px;
+    outline: none;
+    color: #1C2C27;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    transition: .3s;
+}
+
+.profile-input-group input:focus,
+.profile-input-group select:focus {
+    border-color: #C9A56E;
+    box-shadow: 0 0 0 3px rgba(201, 165, 110, .10);
+}
+
+
+/* ==========================================
+   BOOKINGS
+========================================== */
+
+.bookings-card {
+    padding-bottom: 23px;
+}
+
+.booking-row {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 18px 0 0;
+    border-top: 1px solid #E5DED2;
+}
+
+.booking-image {
+    width: 155px;
+    height: 90px;
+    flex-shrink: 0;
+    overflow: hidden;
+}
+
+.booking-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: .4s;
+}
+
+.booking-row:hover .booking-image img {
+    transform: scale(1.05);
+}
+
+.booking-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.booking-details h3 {
+    font-size: 20px;
+    margin: 0 0 8px;
+}
+
+.booking-details p {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #88847C;
+    font-size: 11px;
+    margin: 0 12px 5px 0;
+}
+
+.booking-total {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+}
+
+.booking-total h3 {
+    font-family: 'Inter', sans-serif;
+    font-size: 18px;
+    font-weight: 500;
+    white-space: nowrap;
+    margin: 0;
+}
+
+.booking-status {
+    background: #E3E9DA;
+    color: #405641;
+    padding: 8px 13px;
+    border-radius: 30px;
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+.booking-arrow {
+    width: 32px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-left: 1px solid #E5DED2;
+    color: #1C2C27;
+    text-decoration: none;
+    transition: .3s;
+}
+
+.booking-arrow:hover {
+    color: #C9A56E;
+}
+
+
+/* ==========================================
+   FAVOURITE ROOMS
+========================================== */
+
+.favourites-card .profile-card-header {
+    margin-bottom: 22px;
+}
+
+.favourites-card .row {
+    --bs-gutter-x: 18px;
+    --bs-gutter-y: 20px;
+}
+
+.favourite-room {
+    height: 100%;
+    overflow: hidden;
+}
+
+.favourite-image {
+    height: 145px;
+    position: relative;
+    overflow: hidden;
+}
+
+.favourite-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .4s ease;
+}
+
+.favourite-room:hover .favourite-image img {
+    transform: scale(1.05);
+}
+.hart{
+    border-color: #1C2C27;
+}
+.remove-favourite {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 33px;
+    height: 33px;
+    border: none;
+    border-radius: 10px;
+    border-color: #1C2C27;
+    background:  #FCFAF6;
+    /* color: #FCFAF6; */
+    border-radius: 3px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.remove-favourite:hover {
+
+    background:  #FCFAF6;
+    color: #1C2C27 ;
+}
+
+.favourite-room h3 {
+    font-size: 18px;
+    margin: 11px 0 5px;
+}
+
+.favourite-room p {
+    color: #88847C;
+    font-size: 12px;
+    margin: 0;
+}
+
+
+/* View all */
+
+.view-all {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: #1C2C27;
+    font-size: 12px;
+    text-decoration: none;
+    transition: .3s;
+}
+
+.view-all:hover {
+    color: #C9A56E;
+    gap: 11px;
+}
+
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 991px) {
+
+    .profile-sidebar {
+        min-height: auto;
+    }
+
+    .sidebar-decoration {
+        display: none;
+    }
+
+    .profile-navigation {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .nav-label {
+        grid-column: 1 / -1;
+    }
+
+    .sidebar-logout {
+        margin-top: 20px;
+    }
+
+    .personal-content {
+        grid-template-columns: 110px minmax(0, 1fr);
+        gap: 20px;
+    }
+
+    .booking-total {
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 8px;
+    }
+}
+
+
+@media (max-width: 767px) {
+
+    .profile-hero {
+        padding: 25px 0;
+    }
+
+    .profile-title h1 {
+        font-size: 36px;
+    }
+
+    .profile-card {
+        padding: 20px;
+    }
+
+    .personal-content {
+        grid-template-columns: 1fr;
+        justify-items: center;
+    }
+
+    .profile-form {
+        width: 100%;
+        grid-template-columns: 1fr;
+    }
+
+    .booking-row {
+        flex-wrap: wrap;
+    }
+
+    .booking-image {
+        width: 100%;
+        height: 180px;
+    }
+
+    .booking-details {
+        width: 100%;
+    }
+
+    .booking-total {
+        flex-direction: row;
+        align-items: center;
+    }
+
+    .booking-arrow {
+        margin-left: auto;
+    }
+
+    .favourite-image {
+        height: 190px;
+    }
+}
+
+
+@media (max-width: 480px) {
+
+    .profile-title h1 {
+        font-size: 32px;
+    }
+
+    .profile-card {
+        padding: 16px;
+    }
+
+    .profile-card-header h2 {
+        font-size: 21px;
+    }
+
+    .profile-card-header {
+        align-items: flex-start;
+    }
+
+    .edit-profile-btn {
+        padding: 8px 10px;
+        font-size: 11px;
+    }
+
+    .profile-navigation {
+        grid-template-columns: 1fr;
+    }
+
+    .booking-total {
+        width: 100%;
+        justify-content: space-between;
+    }
+}
+
+/* Favourite Heart */
+
+.remove-favourite {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+
+    width: 38px;
+    height: 38px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #FCFAF6;
+    border: 1px solid #E5DED2;
+    border-radius: 50%;
+
+    color: #1C2C27;
+    font-size: 16px;
+
+    cursor: pointer;
+    transition: 0.3s ease;
+
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.10);
+}
+
+.remove-favourite:hover {
+    background: #1C2C27;
+    color: #C9A56E;
+    border-color: #1C2C27;
+    transform: scale(1.12);
+}
+.sidebar-avatar,
+.profile-image {
+    width: 120px;
+    height: 120px;
+    padding: 4px;
+    border: 1px solid #C9A56E;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #FCFAF6;
+}
+
+.sidebar-avatar {
+    margin: 0 auto 15px;
+}
+
+.sidebar-avatar img,
+.profile-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: 50%;
+}.personal-content {
+    display: grid;
+    grid-template-columns: 125px minmax(0, 1fr);
+    align-items: center;
+    gap: 28px;
+}
+
+.profile-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 20px;
+}
+
+.profile-card {
+    padding: 30px;
+}
+
+.profile-card-header {
+    margin-bottom: 32px;
+}.profile-image {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    margin: auto;
+    border-radius: 50%;
+}
+
+.profile-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.change-picture-btn {
+    position: absolute;
+    right: 0;
+    bottom: 5px;
+
+    width: 35px;
+    height: 35px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #1C2C27;
+    color: #C9A66B;
+
+    border: 2px solid #FCFAF6;
+    border-radius: 50%;
+
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.change-picture-btn:hover {
+    background: #C9A66B;
+    color: #1C2C27;
+}.profile-image {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    margin: auto;
+    border-radius: 50%;
+}
+
+.profile-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.change-picture-btn {
+    position: absolute;
+    right: 0;
+    bottom: 5px;
+
+    width: 35px;
+    height: 35px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #1C2C27;
+    color: #C9A66B;
+
+    border: 2px solid #FCFAF6;
+    border-radius: 50%;
+
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.change-picture-btn:hover {
+    background: #C9A66B;
+    color: #1C2C27;
+}
