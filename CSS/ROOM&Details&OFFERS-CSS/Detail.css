@@ -12,7 +12,21 @@
 
 
 /* ================= ROOM HEADER ================= */
-
+.brand-text {
+    font-family: 'Cormorant Garamond', serif;
+    color: #ffffff;
+    font-size: 1.8rem;
+    letter-spacing: 0.04em;
+    line-height: 1;
+}
+.brand-sub {
+    display: block;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.55rem;
+    letter-spacing: 0.3em;
+    color: #c9a56e;
+    margin-top: 4px;
+}
 .room-header {
     display: flex;
     justify-content: space-between;
