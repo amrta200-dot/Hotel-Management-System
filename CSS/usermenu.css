@@ -1,0 +1,173 @@
+/* keep the navbar dropdown above the hero */
+.site-header {
+    position: relative;
+    z-index: 1100;
+}
+
+/* ========== USER MENU (navbar dropdown) ========== */
+.user-menu {
+    position: relative;
+}
+
+.user-dropdown {
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+    z-index: 1200;
+    min-width: 220px;
+    margin: 0;
+    padding: 8px;
+    list-style: none;
+
+    background: #1c2824;
+    border: 1px solid #ffffff25;
+    border-radius: 12px;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.3);
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-6px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+}
+
+.user-menu.open .user-dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.user-dropdown a,
+.user-dropdown .logout-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 10px 12px;
+
+    color: #ffffff;
+    background: transparent;
+    border: 0;
+    border-radius: 8px;
+
+    font-size: 14px;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.user-dropdown a i,
+.user-dropdown .logout-item i {
+    width: 18px;
+    color: var(--rh-gold, #c9a45c);
+    text-align: center;
+}
+
+.user-dropdown a:hover,
+.user-dropdown .logout-item:hover {
+    background: #ffffff14;
+    color: var(--rh-gold, #c9a45c);
+}
+
+.user-dropdown .logout-item {
+    margin-top: 4px;
+    border-top: 1px solid #ffffff1f;
+    border-radius: 0 0 8px 8px;
+}
+
+.user-dropdown-head {
+    display: flex;
+    flex-direction: column;
+    padding: 8px 12px 10px;
+    margin-bottom: 4px;
+    border-bottom: 1px solid #ffffff1f;
+}
+
+.user-dropdown-head .user-name {
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.user-dropdown-head .user-email {
+    color: #ffffff99;
+    font-size: 12px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 200px;
+}
+
+@media (max-width: 575.98px) {
+    .user-dropdown {
+        min-width: 200px;
+    }
+}
+    /* ---------- Footer ---------- */
+    .footer-rh {
+      background: var(--rh-cream);
+      padding: 70px 0 30px;
+    }
+    .footer-rh .brand-text { color: var(--rh-dark); }
+    .footer-rh .brand-sub { color: var(--rh-gold-dark); }
+    .footer-rh .footer-link {
+      color: var(--rh-text);
+      font-size: .92rem;
+      margin-right: 22px;
+      transition: color .3s;
+    }
+    .footer-rh .footer-link:hover { color: var(--rh-gold-dark); }
+    .footer-rh .footer-bottom {
+      border-top: 1px solid var(--rh-border);
+      margin-top: 50px;
+      padding-top: 24px;
+      font-size: .85rem;
+      color: var(--rh-muted);
+    }
+    .footer-rh .footer-bottom a { color: var(--rh-muted); margin-left: 22px; }
+    .footer-rh .footer-bottom a:hover { color: var(--rh-dark); }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 991px) {
+      .booking-divider { border-left: none; border-top: 1px solid var(--rh-border); padding-top: 20px; margin-top: 20px; }
+      .hero { min-height: 85vh; }
+      .hero-meta { display: none; }
+      .navbar-collapse {
+        background: var(--rh-dark);
+        padding: 20px;
+        margin-top: 12px;
+      }
+    }
+    @media (max-width: 575px) {
+      .booking-bar { padding: 22px; }
+      .section-pad { padding: 70px 0; }
+      .offer-img { height: 320px; }
+    }
+/* ========== AUTH / ACCOUNT PAGES ========== */
+.auth-error,
+.auth-ok {
+    margin-bottom: 16px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.auth-error {
+    color: #8a1c1c;
+    background: #fdecec;
+    border: 1px solid #f3b5b5;
+}
+
+.auth-ok {
+    color: #1d5c3a;
+    background: #e8f6ee;
+    border: 1px solid #b4e0c5;
+}
+
+.account-info p {
+    margin: 0 0 6px;
+}
+
+.account-info {
+    margin-bottom: 20px;
+}

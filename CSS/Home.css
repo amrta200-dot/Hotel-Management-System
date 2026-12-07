@@ -1,4 +1,4 @@
- :root {
+:root {
       --rh-dark: #1c2824;
       --rh-dark-2: #243430;
       --rh-gold: #c9a56e;
@@ -261,6 +261,112 @@
     }
     .offer-section p { color: rgba(255,255,255,.75); }
 
+
+    /* keep the navbar dropdown above the hero */
+.site-header {
+    position: relative;
+    z-index: 1100;
+}
+
+/* ========== USER MENU (navbar dropdown) ========== */
+.user-menu {
+    position: relative;
+}
+
+.user-dropdown {
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+    z-index: 1200;
+    min-width: 220px;
+    margin: 0;
+    padding: 8px;
+    list-style: none;
+
+    background: #1c2824;
+    border: 1px solid #ffffff25;
+    border-radius: 12px;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.3);
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-6px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+}
+
+.user-menu.open .user-dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.user-dropdown a,
+.user-dropdown .logout-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 10px 12px;
+
+    color: #ffffff;
+    background: transparent;
+    border: 0;
+    border-radius: 8px;
+
+    font-size: 14px;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.user-dropdown a i,
+.user-dropdown .logout-item i {
+    width: 18px;
+    color: var(--rh-gold, #c9a45c);
+    text-align: center;
+}
+
+.user-dropdown a:hover,
+.user-dropdown .logout-item:hover {
+    background: #ffffff14;
+    color: var(--rh-gold, #c9a45c);
+}
+
+.user-dropdown .logout-item {
+    margin-top: 4px;
+    border-top: 1px solid #ffffff1f;
+    border-radius: 0 0 8px 8px;
+}
+
+.user-dropdown-head {
+    display: flex;
+    flex-direction: column;
+    padding: 8px 12px 10px;
+    margin-bottom: 4px;
+    border-bottom: 1px solid #ffffff1f;
+}
+
+.user-dropdown-head .user-name {
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.user-dropdown-head .user-email {
+    color: #ffffff99;
+    font-size: 12px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 200px;
+}
+
+@media (max-width: 575.98px) {
+    .user-dropdown {
+        min-width: 200px;
+    }
+}
     /* ---------- Footer ---------- */
     .footer-rh {
       background: var(--rh-cream);

@@ -10,11 +10,14 @@
     <link rel="stylesheet" href="CSS/bootstrap.min.css">
     <link rel="stylesheet" href="CSS/ROOM&Details&OFFERS-CSS/Detail.css">
     <link rel="stylesheet" href="CSS/login.css">
+    <link rel="stylesheet" href="CSS/usermenu.css">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
       <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"> 
+    <script src="JS/auth.js"></script>
+    <script>requireAuth();</script>
 </head>
 
 <body>
@@ -97,7 +100,7 @@
                             <a class="nav-link" href="Offer.html">Offers</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="index.html">Login</a>
+                            <a class="nav-link" href="login.html">Login</a>
                         </li>
                     </ul>
                     <!-- Booking Button for Mobile -->
@@ -118,10 +121,14 @@
                         title="Toggle dark mode">
                         <i class="fa-solid fa-moon" id="themeIcon"></i>
                     </button>
-                    <!-- Profile -->
-                    <a href="profile.html" class="nav-action profile-btn" aria-label="My Profile" title="My Profile">
-                        <i class="fa-solid fa-user"></i>
-                    </a>
+                    <!-- Profile / User Menu -->
+                    <div class="user-menu" id="userMenu">
+                        <button type="button" class="nav-action profile-btn" id="userMenuBtn"
+                            aria-label="User menu" aria-haspopup="true" aria-expanded="false" title="Account">
+                            <i class="fa-solid fa-user"></i>
+                        </button>
+                        <ul class="user-dropdown" id="userDropdown" role="menu" aria-labelledby="userMenuBtn"></ul>
+                    </div>
                     <!-- Booking Button for Desktop -->
                     <a class="btn btn-royal btn-gold btn-book desktop-book-btn" href="#">
                         Book your stay
@@ -369,5 +376,6 @@
     </footer>
         <script src="JS/bootstrap.bundle.min.js"></script>
     <script src="JS/Amr.js"></script>
+    <script src="JS/user-menu.js"></script>
 </body>
 </html>
