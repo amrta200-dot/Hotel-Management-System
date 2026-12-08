@@ -9,7 +9,9 @@
 .room-gallery-section .container {
     max-width: 1200px;
 }
-
+:root{
+          --rh-gold: #c9a56e;
+}
 
 /* ================= ROOM HEADER ================= */
 .brand-text {
