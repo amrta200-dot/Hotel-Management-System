@@ -4,7 +4,9 @@
     box-sizing: border-box;
     
 }
-
+:root{
+          --rh-gold: #c9a56e;
+}
 /* Hero Section */
 .brand-text {
     font-family: 'Cormorant Garamond', serif;

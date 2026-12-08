@@ -4,7 +4,9 @@
     padding: 0;
     box-sizing: border-box;
 }
-
+:root{
+          --rh-gold: #c9a56e;
+}
 
 /* ================= OFFERS HERO ================= */
 .brand-text {
