@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="rooms.title">Rooms &amp; suites</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600&family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>const savedLanguage = localStorage.getItem("royalHotelLanguage") || "en"; document.documentElement.lang = savedLanguage; document.documentElement.dir = savedLanguage === "ar" ? "rtl" : "ltr";</script>
+</head>
+
+<body>
+  <header>
+    <nav class="site-navbar navbar navbar-expand-lg navbar-dark">
+      <div class="container"><a class="navbar-brand d-flex align-items-center gap-2" href="index.html"
+          aria-label="Royal Hotel"><span class="brand-mark border p-2" aria-hidden="true">R</span><span><strong
+              class="d-block lh-1" data-i18n="brand.name">ROYAL HOTEL</strong><small class="d-block"
+              data-i18n="brand.tagline">LONDON · EST. 1924</small></span></a><button class="navbar-toggler"
+          type="button" data-bs-toggle="collapse" data-bs-target="#main-nav" aria-controls="main-nav"
+          aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+        <div class="collapse navbar-collapse" id="main-nav">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0 gap-lg-3">
+            <li class="nav-item"><a class="nav-link position-relative text-uppercase" href="index.html"
+                data-i18n="nav.home">Home</a></li>
+            <li class="nav-item"><a class="nav-link active position-relative text-uppercase" href="rooms.html"
+                data-i18n="nav.rooms">Rooms</a></li>
+            <li class="nav-item"><a class="nav-link position-relative text-uppercase" href="index.html#offer"
+                data-i18n="nav.offers">Offers</a></li>
+            <li class="nav-item"><a class="nav-link position-relative text-uppercase" href="contact.html"
+                data-i18n="nav.contact">Contact</a></li>
+          </ul>
+          <div class="d-flex align-items-center gap-2 ms-lg-3"><button
+              class="btn btn-sm btn-outline-gold lang-toggle text-uppercase" type="button" data-lang-toggle
+              aria-label="Switch language">EN</button><a class="btn btn-gold btn-sm" href="#booking"
+              data-i18n="nav.book">Book now</a></div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="container py-5 reveal"><span class="eyebrow text-uppercase fw-semibold"
+        data-i18n="rooms.eyebrow">Rest beautifully</span>
+      <h1 data-i18n="rooms.title">Rooms &amp; suites</h1>
+      <p class="lead text-secondary col-lg-7" data-i18n="rooms.pageText">Find the room that feels like it was made for
+        your stay.</p>
+    </section>
+    <section class="container pb-5 reveal">
+      <div class="d-flex flex-wrap align-items-center gap-2 mb-4"><span class="fw-semibold me-2"
+          data-i18n="rooms.filterLabel">Filter rooms</span><button class="btn btn-olive active" type="button"
+          data-room-filter="all" data-i18n="rooms.all">All rooms</button><button class="btn btn-outline-olive"
+          type="button" data-room-filter="standard" data-i18n="rooms.filterStandard">Standard</button><button
+          class="btn btn-outline-olive" type="button" data-room-filter="deluxe"
+          data-i18n="rooms.filterDeluxe">Deluxe</button><button class="btn btn-outline-olive" type="button"
+          data-room-filter="twin" data-i18n="rooms.filterTwin">Twin</button><button class="btn btn-outline-olive"
+          type="button" data-room-filter="family" data-i18n="rooms.filterFamily">Family</button><button
+          class="btn btn-outline-olive" type="button" data-room-filter="suite"
+          data-i18n="rooms.filterSuite">Suite</button></div>
+      <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        <div class="col" data-room-category="standard">
+          <article class="card room-card overflow-hidden h-100"><img class="card-img-top object-fit-cover"
+              src="picture/room-standard.jpg" alt="Standard hotel room" data-i18n-alt="room.standardAlt">
+            <div class="card-body d-flex flex-column"><span class="small text-secondary" data-i18n="room.guests2">2
+                guests</span>
+              <h2 class="h3 card-title" data-i18n="room.standard">Standard room</h2>
+              <p class="card-text text-secondary" data-i18n="room.standardText">A serene retreat with warm interiors and
+                every comfort you need.</p>
+              <div class="d-flex justify-content-between align-items-center gap-2 mt-auto"><span class="price"><span
+                    data-i18n="price.standard">£195</span> <small data-i18n="room.perNight">/ night</small></span><a
+                  class="btn btn-outline-olive" href="#booking" data-i18n="room.book">Book now</a></div>
+            </div>
+          </article>
+        </div>
+        <div class="col" data-room-category="deluxe">
+          <article class="card room-card overflow-hidden h-100"><img class="card-img-top object-fit-cover"
+              src="picture/room-deluxe.jpg" alt="Deluxe hotel room" data-i18n-alt="room.deluxeAlt">
+            <div class="card-body d-flex flex-column"><span class="small text-secondary" data-i18n="room.guests2">2
+                guests</span>
+              <h2 class="h3 card-title" data-i18n="room.deluxe">Deluxe room</h2>
+              <p class="card-text text-secondary" data-i18n="room.deluxeText">An elevated escape with generous space and
+                refined details.</p>
+              <div class="d-flex justify-content-between align-items-center gap-2 mt-auto"><span class="price"><span
+                    data-i18n="price.deluxe">£285</span> <small data-i18n="room.perNight">/ night</small></span><a
+                  class="btn btn-outline-olive" href="#booking" data-i18n="room.book">Book now</a></div>
+            </div>
+          </article>
+        </div>
+        <div class="col" data-room-category="twin">
+          <article class="card room-card overflow-hidden h-100"><img class="card-img-top object-fit-cover"
+              src="picture/room-twin.jpg" alt="Twin hotel room" data-i18n-alt="room.twinAlt">
+            <div class="card-body d-flex flex-column"><span class="small text-secondary" data-i18n="room.guests2">2
+                guests</span>
+              <h2 class="h3 card-title" data-i18n="room.twin">Twin room</h2>
+              <p class="card-text text-secondary" data-i18n="room.twinText">Two comfortable beds and a calm setting for
+                an easy stay.</p>
+              <div class="d-flex justify-content-between align-items-center gap-2 mt-auto"><span class="price"><span
+                    data-i18n="price.twin">£245</span> <small data-i18n="room.perNight">/ night</small></span><a
+                  class="btn btn-outline-olive" href="#booking" data-i18n="room.book">Book now</a></div>
+            </div>
+          </article>
+        </div>
+        <div class="col" data-room-category="family">
+          <article class="card room-card overflow-hidden h-100"><img class="card-img-top object-fit-cover"
+              src="picture/room-family.jpg" alt="Family hotel room" data-i18n-alt="room.familyAlt">
+            <div class="card-body d-flex flex-column"><span class="small text-secondary" data-i18n="room.guests4">4
+                guests</span>
+              <h2 class="h3 card-title" data-i18n="room.family">Family room</h2>
+              <p class="card-text text-secondary" data-i18n="room.familyText">Room to settle in together, with comfort
+                for the whole family.</p>
+              <div class="d-flex justify-content-between align-items-center gap-2 mt-auto"><span class="price"><span
+                    data-i18n="price.family">£365</span> <small data-i18n="room.perNight">/ night</small></span><a
+                  class="btn btn-outline-olive" href="#booking" data-i18n="room.book">Book now</a></div>
+            </div>
+          </article>
+        </div>
+        <div class="col" data-room-category="suite">
+          <article class="card room-card overflow-hidden h-100"><img class="card-img-top object-fit-cover"
+              src="picture/room-suite.jpg" alt="Executive hotel suite" data-i18n-alt="room.suiteAlt">
+            <div class="card-body d-flex flex-column"><span class="small text-secondary" data-i18n="room.guests2">2
+                guests</span>
+              <h2 class="h3 card-title" data-i18n="room.suite">Executive suite</h2>
+              <p class="card-text text-secondary" data-i18n="room.suiteText">A private sanctuary with a spacious living
+                area and exceptional comforts.</p>
+              <div class="d-flex justify-content-between align-items-center gap-2 mt-auto"><span class="price"><span
+                    data-i18n="price.suite">£620</span> <small data-i18n="room.perNight">/ night</small></span><a
+                  class="btn btn-outline-olive" href="#booking" data-i18n="room.book">Book now</a></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-5 bg-white reveal" id="booking">
+      <div class="container">
+        <h2 data-i18n="rooms.bookingTitle">Plan your stay</h2>
+        <p class="text-secondary" data-i18n="rooms.bookingText">Choose your dates and number of guests to check
+          availability.</p>
+        <form class="row g-3 align-items-end p-3 border shadow-sm" data-booking-form action="rooms.html" method="get"
+          novalidate>
+          <div class="col-12 col-md-3"><label class="form-label" for="rooms-checkin"
+              data-i18n="booking.checkin">Check-in</label><input class="form-control" id="rooms-checkin" name="checkin"
+              type="date" required>
+            <div class="invalid-feedback" id="rooms-checkin-error" data-error-for="rooms-checkin"></div>
+          </div>
+          <div class="col-12 col-md-3"><label class="form-label" for="rooms-checkout"
+              data-i18n="booking.checkout">Check-out</label><input class="form-control" id="rooms-checkout"
+              name="checkout" type="date" required>
+            <div class="invalid-feedback" id="rooms-checkout-error" data-error-for="rooms-checkout"></div>
+          </div>
+          <div class="col-12 col-md-3"><label class="form-label" for="rooms-guests"
+              data-i18n="booking.guests">Guests</label><select class="form-select" id="rooms-guests" name="guests"
+              required>
+              <option value="" data-i18n="booking.select">Select guests</option>
+              <option value="1" data-i18n="room.guests1">1 guest</option>
+              <option value="2" data-i18n="room.guests2">2 guests</option>
+              <option value="3" data-i18n="room.guests3">3 guests</option>
+              <option value="4" data-i18n="room.guests4">4 guests</option>
+              <option value="5" data-i18n="room.guests5">5 guests</option>
+              <option value="6" data-i18n="room.guests6">6 guests</option>
+            </select>
+            <div class="invalid-feedback" id="rooms-guests-error" data-error-for="rooms-guests"></div>
+          </div>
+          <div class="col-12 col-md-3"><button class="btn btn-olive w-100" type="submit"
+              data-i18n="booking.search">Check
+              availability</button></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer py-5 text-white">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-6"><a class="navbar-brand d-flex align-items-center gap-2 text-white" href="index.html"><span
+              class="brand-mark border p-2" aria-hidden="true">R</span><span><strong class="d-block lh-1"
+                data-i18n="brand.name">ROYAL HOTEL</strong><small class="d-block" data-i18n="brand.tagline">LONDON ·
+                EST. 1924</small></span></a>
+          <p class="lead mt-3" data-i18n="footer.tagline">A place to arrive. A feeling to return to.</p>
+          <p class="footer-text" data-i18n="footer.address">24 Royal Crescent, Kensington, London W8 5RF</p>
+        </div>
+        <div class="col-6 col-lg-3">
+          <h2 class="fs-5 text-white" data-i18n="footer.explore">Explore</h2><a
+            class="d-block position-relative text-decoration-none mb-2" href="index.html"
+            data-i18n="nav.home">Home</a><a class="d-block position-relative text-decoration-none mb-2"
+            href="rooms.html" data-i18n="nav.rooms">Rooms</a><a class="d-block position-relative text-decoration-none"
+            href="contact.html" data-i18n="nav.contact">Contact</a>
+        </div>
+        <div class="col-6 col-lg-3">
+          <h2 class="fs-5 text-white" data-i18n="footer.contact">Contact us</h2><a
+            class="contact-link d-block position-relative text-decoration-none mb-2" href="tel:+442079460850"
+            data-i18n="footer.phone">+44 (0)20 7946 0850</a><a
+            class="contact-link d-block position-relative text-decoration-none"
+            href="mailto:reservations@royalhotel.com" data-i18n="footer.email">reservations@royalhotel.com</a>
+        </div>
+      </div>
+      <div class="border-top border-secondary mt-4 pt-3 d-flex justify-content-between align-items-center gap-3">
+        <p class="mb-0" data-i18n="footer.copy">© 2026 Royal Hotel. All rights reserved.</p><button
+          class="btn btn-sm btn-outline-gold lang-toggle text-uppercase" type="button" data-lang-toggle
+          aria-label="Switch language">EN</button>
+      </div>
+    </div>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/translations.js"></script>
+  <script src="js/main.js"></script>
+</body>
+
+</html>
