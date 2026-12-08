@@ -1,398 +1,1035 @@
-/* ROYAL HOTEL - USER DASHBOARD + SHARED LOCAL STORAGE */
+/* ROYAL HOTEL DASHBOARD */
+
 (function () {
-  "use strict";
+    "use strict";
 
-  const STORAGE = {
-    bookings: "royalBookings",
-    favorites: "royalFavorites",
-    user: "royalUser",
-    photo: "royalProfilePhoto"
-  };
+    // 1. LocalStorage names
+    const STORAGE = {
+        bookings: "royalBookings",
+        favorites: "royalFavorites",
+        user: "royalUser",
+        photo: "royalProfilePhoto",
+       support: "helpRequests"
+    };
 
-  const ROOMS = {
-    standard: { name: "Standard Room", price: 195, image: "Images/Img/Standard.png", page: "Detail-Standard-Room.html", maxGuests: 2 },
-    deluxe: { name: "Deluxe Room", price: 285, image: "Images/Img/Deluxe.png", page: "Detail-Deluxe-Room.html", maxGuests: 2 },
-    twin: { name: "Twin Room", price: 245, image: "Images/Img/Twin.png", page: "Detail-Twin-Room.html", maxGuests: 2 },
-    family: { name: "Family Room", price: 365, image: "Images/Img/Family.png", page: "Detail-Family-Room.html", maxGuests: 4 },
-    executive: { name: "Executive Suite", price: 650, image: "Images/Img/Executive.png", page: "Detail-Executive-Room.html", maxGuests: 2 }
-  };
-
-  const $ = (selector, root = document) => root.querySelector(selector);
-  const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
-
-  function readArray(key) {
-    try {
-      const value = JSON.parse(localStorage.getItem(key) || "[]");
-      return Array.isArray(value) ? value : [];
-    } catch (_) { return []; }
-  }
-  function save(key, value) {
-    try { localStorage.setItem(key, JSON.stringify(value)); return true; }
-    catch (_) { alert("Your browser could not save this data. Check its storage settings."); return false; }
-  }
-  function readUser() {
-    try {
-      const value = JSON.parse(localStorage.getItem(STORAGE.user) || "{}");
-      return value && typeof value === "object" ? value : {};
-    } catch (_) { return {}; }
-  }
-  function safeText(value) {
-    return String(value ?? "").replace(/[&<>"']/g, c => ({
-      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-    })[c]);
-  }
-  function dateISO(value) {
-    return typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value);
-  }
-  function statusOf(booking) {
-    if (booking.cancelled === true) return "cancelled";
-    if (dateISO(booking.checkOut) && booking.checkOut <= todayISO()) return "previous";
-    return "upcoming";
-  }
-  function todayISO() {
-    const d = new Date();
-    return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
-  }
-  function money(amount) {
-    return "£" + Number(amount || 0).toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  }
-  function dateRange(a, b) {
-    if (!a || !b) return "Dates not available";
-    return `${new Date(a + "T00:00:00").toLocaleDateString("en-GB")} – ${new Date(b + "T00:00:00").toLocaleDateString("en-GB")}`;
-  }
-
-  let bookings = readArray(STORAGE.bookings);
-  let favorites = [...new Set(readArray(STORAGE.favorites).filter(id => Object.hasOwn(ROOMS, id)))];
-  let user = readUser();
-  let activeBookingFilter = "upcoming";
-
-  function persistFavorites() { save(STORAGE.favorites, favorites); }
-  function persistBookings() { save(STORAGE.bookings, bookings); }
-
-  function showPage(pageName) {
-    $$(".dashboard-panel").forEach(panel => panel.classList.toggle("active", panel.id === `page-${pageName}`));
-    $$(".dashboard-nav-link[data-page]").forEach(button => button.classList.toggle("active", button.dataset.page === pageName));
-    if (pageName === "bookings") renderBookings();
-    if (pageName === "favorites") renderFavorites();
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }
-
-  function roomCard(id, compact = false) {
-    const room = ROOMS[id];
-    if (!room) return "";
-    return `<article class="favorite-card">
-      <img src="${room.image}" alt="${safeText(room.name)}">
-      <div class="favorite-card-body">
-        <h3>${safeText(room.name)}</h3>
-        <p>From ${money(room.price)} / night</p>
-        <div class="favorite-card-actions">
-          <a class="small-btn primary" href="${room.page}">View room</a>
-          ${compact ? "" : `<button type="button" class="small-btn danger" data-action="remove-favorite" data-room-id="${id}">Remove</button>`}
-        </div>
-      </div>
-    </article>`;
-  }
-
-  function renderFavorites() {
-    favorites = [...new Set(readArray(STORAGE.favorites).filter(id => Object.hasOwn(ROOMS, id)))];
-    const full = $("#favoritesResults");
-    const overview = $("#overviewFavorites");
-    const count = favorites.length;
-
-    if ($("#favoriteCount")) $("#favoriteCount").textContent = count;
-    if ($("#navFavoriteCount")) $("#navFavoriteCount").textContent = count;
-
-    const empty = '<div class="empty-state">You have no saved rooms yet. <a href="Room.html">Explore our rooms</a>.</div>';
-    if (full) full.innerHTML = count ? favorites.map(id => roomCard(id)).join("") : empty;
-    if (overview) overview.innerHTML = count ? favorites.slice(0, 2).map(id => roomCard(id, true)).join("") : empty;
-
-    // Also updates the Save to favorites button on any room detail page using this JS.
-    $$(".favorite-btn[data-room-id]").forEach(button => {
-      const id = button.dataset.roomId.toLowerCase();
-      const saved = favorites.includes(id);
-      button.textContent = saved ? "♥ Saved to favorites" : "♡ Save to favorites";
-      button.setAttribute("aria-pressed", String(saved));
-    });
-  }
-
-  function bookingHTML(booking) {
-    const room = ROOMS[booking.room];
-    if (!room) return "";
-    const status = statusOf(booking);
-    const nights = Math.max(1, Math.round((new Date(booking.checkOut) - new Date(booking.checkIn)) / 86400000));
-    const total = booking.totalPence != null ? Number(booking.totalPence) / 100 : Number(booking.total || 0);
-    const label = status === "previous" ? "Previous stay" : status[0].toUpperCase() + status.slice(1);
-    return `<article class="booking-item">
-      <img class="booking-image" src="${room.image}" alt="${safeText(room.name)}">
-      <div class="booking-info">
-        <span class="booking-status ${status}">${label}</span>
-        <h3>${safeText(room.name)}</h3>
-        <p><strong>Reference:</strong> ${safeText(booking.ref || booking.id || "—")}</p>
-        <p><i class="fa-regular fa-calendar"></i> ${dateRange(booking.checkIn, booking.checkOut)} · ${nights} night(s)</p>
-        <p><i class="fa-regular fa-user"></i> ${Number(booking.adults || booking.guests || 1)} guest(s) · <strong>${money(total)}</strong></p>
-        <div class="booking-actions">
-          ${status === "upcoming" ? `<button class="small-btn primary" type="button" data-action="cancel-booking" data-ref="${safeText(booking.ref || "")}">Cancel reservation</button>` : ""}
-          ${status === "previous" ? `<a class="small-btn primary" href="${room.page}">Book again</a>` : ""}
-          <button class="small-btn danger" type="button" data-action="delete-booking" data-ref="${safeText(booking.ref || "")}">Delete record</button>
-        </div>
-      </div>
-    </article>`;
-  }
-
-  function renderBookings() {
-    bookings = readArray(STORAGE.bookings);
-    const groups = { upcoming: [], previous: [], cancelled: [] };
-    bookings.forEach(booking => {
-      const status = statusOf(booking);
-      groups[status].push(booking);
-    });
-
-    groups.upcoming.sort((a,b) => String(a.checkIn).localeCompare(String(b.checkIn)));
-    groups.previous.sort((a,b) => String(b.checkOut).localeCompare(String(a.checkOut)));
-    groups.cancelled.sort((a,b) => String(b.checkIn).localeCompare(String(a.checkIn)));
-
-    const total = bookings.length;
-    const upcoming = groups.upcoming.length;
-    if ($("#totalBookings")) $("#totalBookings").textContent = total;
-    if ($("#upcomingCount")) $("#upcomingCount").textContent = upcoming;
-    if ($("#navBookingCount")) $("#navBookingCount").textContent = total;
-    if ($("#filterUpcoming")) $("#filterUpcoming").textContent = groups.upcoming.length;
-    if ($("#filterPrevious")) $("#filterPrevious").textContent = groups.previous.length;
-    if ($("#filterCancelled")) $("#filterCancelled").textContent = groups.cancelled.length;
-
-    const overview = $("#overviewUpcoming");
-    const current = groups.upcoming[0];
-    if (overview) {
-      overview.innerHTML = current ? bookingHTML(current) : `
-        <div class="empty-state booking-empty-state">
-          <i class="fa-regular fa-calendar-xmark" aria-hidden="true"></i>
-          <h3>No Upcoming Reservations</h3>
-          <p>You don't have any upcoming reservations yet. Explore our rooms and plan your next stay with us.</p>
-          <a href="Room.html" class="empty-state-btn">Explore Rooms</a>
-        </div>`;
-    }
-
-    const selected = groups[activeBookingFilter];
-    const result = $("#bookingResults");
-    if (result) {
-      const emptyMessages = {
-        upcoming: "You don't have any upcoming reservations yet.",
-        previous: "You haven't completed a stay with us yet.",
-        cancelled: "You don't have any cancelled reservations."
-      };
-      result.innerHTML = selected.length
-        ? selected.map(bookingHTML).join("")
-        : `<div class="empty-state booking-empty-state">
-             <h3>No ${activeBookingFilter.charAt(0).toUpperCase() + activeBookingFilter.slice(1)} Bookings</h3>
-             <p>${emptyMessages[activeBookingFilter]}</p>
-             <a href="Room.html" class="empty-state-btn">Explore Rooms</a>
-           </div>`;
-    }
-
-    $$(".filter-btn").forEach(button => button.classList.toggle("active", button.dataset.bookingFilter === activeBookingFilter));
-  }
-
-  function renderUser() {
-    user = readUser();
-    const name = String(user.name || "").trim();
-    const email = String(user.email || "").trim();
-    if ($("#welcomeName")) $("#welcomeName").textContent = name ? name.split(/\s+/)[0] : "Guest";
-    if ($("#sidebarName")) $("#sidebarName").textContent = name || "Royal Guest";
-    if ($("#sidebarEmail")) $("#sidebarEmail").textContent = email || "Add your email";
-    if ($("#profileName")) $("#profileName").value = name;
-    if ($("#profileEmail")) $("#profileEmail").value = email;
-
-    const photo = localStorage.getItem(STORAGE.photo);
-    if (photo && $("#profileImage")) $("#profileImage").src = photo;
-  }
-
-  function initProfileForm() {
-    const profileForm = $("#profileForm");
-    if (profileForm) {
-      profileForm.addEventListener("submit", event => {
-        event.preventDefault();
-        const nextUser = {
-          name: $("#profileName").value.trim(),
-          email: $("#profileEmail").value.trim()
-        };
-        if (!nextUser.name || !nextUser.email) return;
-        if (!save(STORAGE.user, nextUser)) return;
-        user = nextUser;
-        if ($("#profileMessage")) $("#profileMessage").textContent = "Your profile details have been saved.";
-        renderUser();
-      });
-    }
-
-    const uploadPhoto = $("#uploadPhoto");
-    if (uploadPhoto) {
-      uploadPhoto.addEventListener("change", event => {
-        const file = event.target.files && event.target.files[0];
-        if (!file) return;
-        if (!file.type.startsWith("image/")) return alert("Please choose an image file.");
-        const reader = new FileReader();
-        reader.onload = () => {
-          try {
-            localStorage.setItem(STORAGE.photo, reader.result);
-            if ($("#profileImage")) $("#profileImage").src = reader.result;
-          } catch (_) {
-            alert("This image is too large to save in LocalStorage. Please choose a smaller image.");
-          }
-        };
-        reader.readAsDataURL(file);
-      });
-    }
-
-    initSupportForm();
-  }
-
-  function initSupportForm() {
-    const supportForm = $("#supportForm");
-    if (!supportForm) return;
-
-    const supportKey = "royalSupportRequests";
-
-    function renderSupportRequests() {
-      const container = $("#supportRequests");
-      if (!container) return;
-
-      let requests = [];
-      try { requests = JSON.parse(localStorage.getItem(supportKey) || "[]"); }
-      catch (_) { requests = []; }
-
-      container.innerHTML = requests.length
-        ? requests.slice().reverse().map(item => `
-            <article class="support-request-item">
-              <strong>${safeText(item.topic)}</strong>
-              <p>${safeText(item.question)}</p>
-              <small>${safeText(item.date)}</small>
-            </article>`).join("")
-        : '<div class="empty-state">You have no support requests yet.</div>';
-    }
-
-    supportForm.addEventListener("submit", event => {
-      event.preventDefault();
-      const topic = $("#supportTopic")?.value || "";
-      const question = $("#supportQuestion")?.value.trim() || "";
-      if (!topic || !question) return;
-
-      let requests = [];
-      try { requests = JSON.parse(localStorage.getItem(supportKey) || "[]"); }
-      catch (_) { requests = []; }
-
-      requests.push({
-        topic,
-        question,
-        date: new Date().toLocaleString()
-      });
-
-      if (!save(supportKey, requests)) return;
-      supportForm.reset();
-      if ($("#supportMessage")) $("#supportMessage").textContent = "Your question has been saved.";
-      renderSupportRequests();
-    });
-
-    renderSupportRequests();
-  }
-
-  function initDashboardNavigation() {
-    $$(".dashboard-nav-link[data-page]").forEach(button => {
-      button.addEventListener("click", () => showPage(button.dataset.page));
-    });
-    $$("[data-go]").forEach(button => button.addEventListener("click", () => showPage(button.dataset.go)));
-    $$(".filter-btn").forEach(button => {
-      button.addEventListener("click", () => {
-        activeBookingFilter = button.dataset.bookingFilter;
-        renderBookings();
-      });
-    });
-  }
-
-  function initActions() {
-    document.addEventListener("click", event => {
-      const favoriteButton = event.target.closest(".favorite-btn[data-room-id]");
-      if (favoriteButton) {
-        const id = favoriteButton.dataset.roomId.toLowerCase();
-        if (!Object.hasOwn(ROOMS, id)) return;
-        favorites = favorites.includes(id) ? favorites.filter(item => item !== id) : [...favorites, id];
-        persistFavorites();
-        renderFavorites();
-        return;
-      }
-
-      const removeFavorite = event.target.closest('[data-action="remove-favorite"]');
-      if (removeFavorite) {
-        const id = removeFavorite.dataset.roomId;
-        favorites = favorites.filter(item => item !== id);
-        persistFavorites();
-        renderFavorites();
-        return;
-      }
-
-      const cancelButton = event.target.closest('[data-action="cancel-booking"]');
-      if (cancelButton) {
-        const ref = cancelButton.dataset.ref;
-        if (!confirm("Are you sure you want to cancel this reservation?")) return;
-        const booking = bookings.find(item => item.ref === ref);
-        if (booking) {
-          booking.cancelled = true;
-          persistBookings();
-          renderBookings();
+    // 2. Room information
+    const ROOMS = {
+        standard: {
+            name: "Standard Room",
+            price: 195,
+            image: "Images/Img/Standard.png",
+            page: "Detail-Standard-Room.html"
+        },
+        deluxe: {
+            name: "Deluxe Room",
+            price: 285,
+            image: "Images/Img/Deluxe.png",
+            page: "Detail-Deluxe-Room.html"
+        },
+        twin: {
+            name: "Twin Room",
+            price: 245,
+            image: "Images/Img/Twin.png",
+            page: "Detail-Twin-Room.html"
+        },
+        family: {
+            name: "Family Room",
+            price: 365,
+            image: "Images/Img/Family.png",
+            page: "Detail-Family-Room.html"
+        },
+        executive: {
+            name: "Executive Suite",
+            price: 650,
+            image: "Images/Img/Executive.png",
+            page: "Detail-Executive-Room.html"
         }
-        return;
-      }
+    };
 
-      const deleteButton = event.target.closest('[data-action="delete-booking"]');
-      if (deleteButton) {
-        const ref = deleteButton.dataset.ref;
-        if (!confirm("Delete this booking record from this browser?")) return;
-        bookings = bookings.filter(item => item.ref !== ref);
-        persistBookings();
-        renderBookings();
-      }
+    // 3. Select HTML elements
+    function getElement(selector) {
+        return document.querySelector(selector);
+    }
 
-      const deleteAccountButton = event.target.closest('[data-action="delete-account"]');
-      if (deleteAccountButton) {
-        if (!confirm("Delete your account data from this browser? This will remove your bookings, favorites, profile, photo and support requests.")) return;
-        ["royalBookings", "royalFavorites", "royalUser", "royalProfilePhoto", "royalSupportRequests"].forEach(key => localStorage.removeItem(key));
-        window.location.href = "login.html";
-      }
-    });
-  }
+    function getAllElements(selector) {
+        return document.querySelectorAll(selector);
+    }
 
-  function initStorageSync() {
-    window.addEventListener("storage", event => {
-      if (!event.key || Object.values(STORAGE).includes(event.key)) {
-        bookings = readArray(STORAGE.bookings);
-        favorites = readArray(STORAGE.favorites);
+    // 4. Read data from LocalStorage
+    function readList(key) {
+        try {
+            const data = JSON.parse(localStorage.getItem(key)) || [];
+
+            if (Array.isArray(data)) {
+                return data;
+            }
+
+            return [];
+        } catch (error) {
+            return [];
+        }
+    }
+
+    // 5. Save data in LocalStorage
+    function saveData(key, data) {
+        try {
+            localStorage.setItem(key, JSON.stringify(data));
+            return true;
+        } catch (error) {
+            alert("Could not save data.");
+            return false;
+        }
+    }
+
+    // Read user information
+    function readUser() {
+        try {
+            return JSON.parse(localStorage.getItem(STORAGE.user)) || {};
+        } catch (error) {
+            return {};
+        }
+    }
+
+    // Prevent user text from being treated as HTML
+    function safeText(value) {
+        return String(value ?? "").replace(/[&<>"']/g, function (character) {
+            const symbols = {
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;"
+            };
+
+            return symbols[character];
+        });
+    }
+
+    // 6. Main variables
+    let bookings = readList(STORAGE.bookings);
+    let favorites = readList(STORAGE.favorites);
+    let user = readUser();
+
+    let activeBookingFilter = "upcoming";
+
+    // 7. Date functions
+    function getToday() {
+        const today = new Date();
+
+        const year = today.getFullYear();
+        const month = String(today.getMonth() + 1).padStart(2, "0");
+        const day = String(today.getDate()).padStart(2, "0");
+
+        return year + "-" + month + "-" + day;
+    }
+
+    function getBookingStatus(booking) {
+        if (booking.cancelled === true) {
+            return "cancelled";
+        }
+
+        if (booking.checkOut && booking.checkOut <= getToday()) {
+            return "previous";
+        }
+
+        return "upcoming";
+    }
+
+    function formatMoney(amount) {
+        return "£" + Number(amount || 0).toFixed(2);
+    }
+
+    function formatDates(checkIn, checkOut) {
+        if (!checkIn || !checkOut) {
+            return "Dates not available";
+        }
+
+        const start = new Date(checkIn + "T00:00:00");
+        const end = new Date(checkOut + "T00:00:00");
+
+        return start.toLocaleDateString("en-GB") +
+            " – " +
+            end.toLocaleDateString("en-GB");
+    }
+
+    // Save bookings and favorites
+    function saveBookings() {
+        saveData(STORAGE.bookings, bookings);
+    }
+
+    function saveFavorites() {
+        saveData(STORAGE.favorites, favorites);
+    }
+
+    // 8. Change dashboard section
+    function showPage(pageName) {
+
+        // Hide all sections
+        getAllElements(".dashboard-panel").forEach(function (panel) {
+            panel.classList.remove("active");
+
+            // Show the selected section
+            if (panel.id === "page-" + pageName) {
+                panel.classList.add("active");
+            }
+        });
+
+        // Update active navigation button
+        getAllElements(".dashboard-nav-link[data-page]").forEach(function (button) {
+            button.classList.remove("active");
+
+            if (button.dataset.page === pageName) {
+                button.classList.add("active");
+            }
+        });
+
+        if (pageName === "bookings") {
+            renderBookings();
+        }
+
+        if (pageName === "favorites") {
+            renderFavorites();
+        }
+
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // 9. Create a favorite room card
+    function createRoomCard(roomId, compact) {
+
+        const room = ROOMS[roomId];
+
+        if (!room) {
+            return "";
+        }
+
+        let removeButton = "";
+
+        if (!compact) {
+            removeButton = `
+                <button type="button"
+                    class="small-btn danger"
+                    data-action="remove-favorite"
+                    data-room-id="${roomId}">
+                    Remove
+                </button>
+            `;
+        }
+
+        return `
+            <article class="favorite-card">
+
+                <img src="${room.image}" alt="${safeText(room.name)}">
+
+                <div class="favorite-card-body">
+
+                    <h3>${safeText(room.name)}</h3>
+
+                    <p>From ${formatMoney(room.price)} / night</p>
+
+                    <div class="favorite-card-actions">
+
+                        <a class="small-btn primary" href="${room.page}">
+                            View room
+                        </a>
+
+                        ${removeButton}
+
+                    </div>
+
+                </div>
+
+            </article>
+        `;
+    }
+
+    // 10. Display favorite rooms
+    function renderFavorites() {
+
+        favorites = readList(STORAGE.favorites);
+
+        const favoritesList = getElement("#favoritesResults");
+        const overviewList = getElement("#overviewFavorites");
+
+        const count = favorites.length;
+
+        // Update favorites numbers
+        if (getElement("#favoriteCount")) {
+            getElement("#favoriteCount").textContent = count;
+        }
+
+        if (getElement("#navFavoriteCount")) {
+            getElement("#navFavoriteCount").textContent = count;
+        }
+
+        // Message when there are no favorites
+        const emptyMessage = `
+            <div class="empty-state">
+                You have no saved rooms yet.
+                <a href="Room.html">Explore our rooms</a>.
+            </div>
+        `;
+
+        // Display all favorite rooms
+        if (favoritesList) {
+
+            if (count > 0) {
+                favoritesList.innerHTML = favorites.map(function (roomId) {
+                    return createRoomCard(roomId, false);
+                }).join("");
+            } else {
+                favoritesList.innerHTML = emptyMessage;
+            }
+        }
+
+        // Display only the first two favorites in Overview
+        if (overviewList) {
+
+            if (count > 0) {
+                overviewList.innerHTML = favorites.slice(0, 2).map(function (roomId) {
+                    return createRoomCard(roomId, true);
+                }).join("");
+            } else {
+                overviewList.innerHTML = emptyMessage;
+            }
+        }
+
+        // Update favorite buttons on room detail pages
+        getAllElements(".favorite-btn[data-room-id]").forEach(function (button) {
+
+            const roomId = button.dataset.roomId.toLowerCase();
+            const isSaved = favorites.includes(roomId);
+
+            if (isSaved) {
+                button.textContent = "♥ Saved to favorites";
+            } else {
+                button.textContent = "♡ Save to favorites";
+            }
+
+            button.setAttribute("aria-pressed", isSaved);
+        });
+    }
+        // 11. Create a booking card
+    function createBookingCard(booking) {
+
+        const room = ROOMS[booking.room];
+
+        if (!room) {
+            return "";
+        }
+
+        const status = getBookingStatus(booking);
+
+        // Calculate total price
+        let total = 0;
+
+        if (booking.totalPence != null) {
+            total = Number(booking.totalPence) / 100;
+        } else {
+            total = Number(booking.total || 0);
+        }
+
+        const reference = booking.ref || booking.id || "";
+        const guests = booking.adults || booking.guests || 1;
+
+        // Booking action buttons
+        let actionButtons = "";
+
+        if (status === "upcoming") {
+            actionButtons += `
+                <button type="button"
+                    class="small-btn primary"
+                    data-action="cancel-booking"
+                    data-ref="${safeText(reference)}">
+                    Cancel reservation
+                </button>
+            `;
+        }
+
+        if (status === "previous") {
+            actionButtons += `
+                <a class="small-btn primary" href="${room.page}">
+                    Book again
+                </a>
+            `;
+        }
+
+        actionButtons += `
+            <button type="button"
+                class="small-btn danger"
+                data-action="delete-booking"
+                data-ref="${safeText(reference)}">
+                Delete record
+            </button>
+        `;
+
+        let statusName = status;
+
+        if (status === "previous") {
+            statusName = "Previous stay";
+        }
+
+        return `
+            <article class="booking-item">
+
+                <img class="booking-image"
+                    src="${room.image}"
+                    alt="${safeText(room.name)}">
+
+                <div class="booking-info">
+
+                    <span class="booking-status ${status}">
+                        ${statusName}
+                    </span>
+
+                    <h3>${safeText(room.name)}</h3>
+
+                    <p>
+                        <strong>Reference:</strong>
+                        ${safeText(reference || "—")}
+                    </p>
+
+                    <p>
+                        <i class="fa-regular fa-calendar"></i>
+                        ${formatDates(booking.checkIn, booking.checkOut)}
+                    </p>
+
+                    <p>
+                        <i class="fa-regular fa-user"></i>
+                        ${Number(guests)} guest(s) ·
+                        <strong>${formatMoney(total)}</strong>
+                    </p>
+
+                    <div class="booking-actions">
+                        ${actionButtons}
+                    </div>
+
+                </div>
+
+            </article>
+        `;
+    }
+
+    // 12. Display bookings
+    function renderBookings() {
+
+        // Read the latest bookings
+        bookings = readList(STORAGE.bookings);
+
+        // Create three groups
+        const groups = {
+            upcoming: [],
+            previous: [],
+            cancelled: []
+        };
+
+        // Put every booking in its correct group
+        bookings.forEach(function (booking) {
+
+            const status = getBookingStatus(booking);
+
+            groups[status].push(booking);
+        });
+
+        // Sort bookings by date
+        groups.upcoming.sort(function (a, b) {
+            return String(a.checkIn).localeCompare(String(b.checkIn));
+        });
+
+        groups.previous.sort(function (a, b) {
+            return String(b.checkOut).localeCompare(String(a.checkOut));
+        });
+
+        groups.cancelled.sort(function (a, b) {
+            return String(b.checkIn).localeCompare(String(a.checkIn));
+        });
+
+        // Update dashboard numbers
+        if (getElement("#totalBookings")) {
+            getElement("#totalBookings").textContent = bookings.length;
+        }
+
+        if (getElement("#upcomingCount")) {
+            getElement("#upcomingCount").textContent = groups.upcoming.length;
+        }
+
+        if (getElement("#navBookingCount")) {
+            getElement("#navBookingCount").textContent = bookings.length;
+        }
+
+        if (getElement("#filterUpcoming")) {
+            getElement("#filterUpcoming").textContent = groups.upcoming.length;
+        }
+
+        if (getElement("#filterPrevious")) {
+            getElement("#filterPrevious").textContent = groups.previous.length;
+        }
+
+        if (getElement("#filterCancelled")) {
+            getElement("#filterCancelled").textContent = groups.cancelled.length;
+        }
+
+        // Show the next upcoming booking in Overview
+        const overview = getElement("#overviewUpcoming");
+
+        if (overview) {
+
+            if (groups.upcoming.length > 0) {
+
+                overview.innerHTML = createBookingCard(groups.upcoming[0]);
+
+            } else {
+
+                overview.innerHTML = `
+                    <div class="empty-state booking-empty-state">
+
+                        <i class="fa-regular fa-calendar-xmark"></i>
+
+                        <h3>No Upcoming Reservations</h3>
+
+                        <p>
+                            You don't have any upcoming reservations yet.
+                            Explore our rooms and plan your next stay with us.
+                        </p>
+
+                        <a href="Room.html" class="empty-state-btn">
+                            Explore Rooms
+                        </a>
+
+                    </div>
+                `;
+            }
+        }
+
+        // Display the selected booking filter
+        const results = getElement("#bookingResults");
+        const selectedBookings = groups[activeBookingFilter];
+
+        if (results) {
+
+            if (selectedBookings.length > 0) {
+
+                results.innerHTML = selectedBookings.map(function (booking) {
+                    return createBookingCard(booking);
+                }).join("");
+
+            } else {
+
+                const messages = {
+                    upcoming: "You don't have any upcoming reservations yet.",
+                    previous: "You haven't completed a stay with us yet.",
+                    cancelled: "You don't have any cancelled reservations."
+                };
+
+                results.innerHTML = `
+                    <div class="empty-state booking-empty-state">
+
+                        <h3>No ${activeBookingFilter} bookings</h3>
+
+                        <p>${messages[activeBookingFilter]}</p>
+
+                        <a href="Room.html" class="empty-state-btn">
+                            Explore Rooms
+                        </a>
+
+                    </div>
+                `;
+            }
+        }
+
+        // Highlight the selected filter button
+        getAllElements(".filter-btn").forEach(function (button) {
+
+            button.classList.remove("active");
+
+            if (button.dataset.bookingFilter === activeBookingFilter) {
+                button.classList.add("active");
+            }
+        });
+    }
+
+    // 13. Display user information
+    function renderUser() {
+
         user = readUser();
-        renderBookings();
-        renderFavorites();
-        renderUser();
-      }
+
+        const name = user.name || "";
+        const email = user.email || "";
+
+        if (getElement("#welcomeName")) {
+            getElement("#welcomeName").textContent =
+                name ? name.split(" ")[0] : "Guest";
+        }
+
+        if (getElement("#sidebarName")) {
+            getElement("#sidebarName").textContent = name || "Royal Guest";
+        }
+
+        if (getElement("#sidebarEmail")) {
+            getElement("#sidebarEmail").textContent = email || "Add your email";
+        }
+
+        if (getElement("#profileName")) {
+            getElement("#profileName").value = name;
+        }
+
+        if (getElement("#profileEmail")) {
+            getElement("#profileEmail").value = email;
+        }
+
+        // Display saved profile photo
+        const savedPhoto = localStorage.getItem(STORAGE.photo);
+
+        if (savedPhoto && getElement("#profileImage")) {
+            getElement("#profileImage").src = savedPhoto;
+        }
+    }
+
+    // 14. Save profile information
+    function initProfileForm() {
+
+        const profileForm = getElement("#profileForm");
+
+        if (profileForm) {
+
+            profileForm.addEventListener("submit", function (event) {
+
+                event.preventDefault();
+
+                const newUser = {
+                    name: getElement("#profileName").value.trim(),
+                    email: getElement("#profileEmail").value.trim()
+                };
+
+                if (!newUser.name || !newUser.email) {
+                    return;
+                }
+
+                if (saveData(STORAGE.user, newUser)) {
+
+                    user = newUser;
+
+                    if (getElement("#profileMessage")) {
+                        getElement("#profileMessage").textContent =
+                            "Your profile details have been saved.";
+                    }
+
+                    renderUser();
+                }
+            });
+        }
+
+        // Upload profile photo
+        const photoInput = getElement("#uploadPhoto");
+
+        if (photoInput) {
+
+            photoInput.addEventListener("change", function (event) {
+
+                const file = event.target.files[0];
+
+                if (!file) {
+                    return;
+                }
+
+                if (!file.type.startsWith("image/")) {
+                    alert("Please choose an image file.");
+                    return;
+                }
+
+                const reader = new FileReader();
+
+                reader.onload = function () {
+
+                    try {
+
+                        localStorage.setItem(STORAGE.photo, reader.result);
+
+                        if (getElement("#profileImage")) {
+                            getElement("#profileImage").src = reader.result;
+                        }
+
+                    } catch (error) {
+                        alert("This image is too large. Please choose a smaller image.");
+                    }
+                };
+
+                reader.readAsDataURL(file);
+            });
+        }
+    }
+
+    // 15. Display saved support requests
+    
+function renderSupportRequests() {
+
+    const container = getElement("#supportRequests");
+
+    if (!container) return;
+
+    const requests = readList(STORAGE.support);
+
+    if (requests.length === 0) {
+        container.innerHTML = `
+            <div class="empty-state">
+                You have no support requests yet.
+            </div>
+        `;
+        return;
+    }
+
+    container.innerHTML = requests.map(function(request) {
+
+        return `
+            <article class="support-request-item">
+
+                <h4>${safeText(request.type)}</h4>
+
+                <p>${safeText(request.message)}</p>
+
+                <p><strong>Name:</strong> ${safeText(request.name)}</p>
+
+                <p><strong>Email:</strong> ${safeText(request.email)}</p>
+
+                <p><strong>Status:</strong> ${safeText(request.status)}</p>
+
+                <small>${safeText(request.date)}</small>
+
+                <div class="support-actions">
+
+                    <button type="button"
+                        class="resolve-support-btn"
+                        data-id="${request.id}"
+                        ${request.status === "Resolved" ? "disabled" : ""}>
+                        ${request.status === "Resolved" ? "Resolved" : "Mark as Resolved"}
+                    </button>
+
+                    <button type="button"
+                        class="delete-support-btn"
+                        data-id="${request.id}">
+                        Delete
+                    </button>
+
+                </div>
+
+            </article>
+        `;
+
+    }).join("");
+
+
+    // Display all requests
+    container.innerHTML = "";
+
+    requests.forEach(function(request) {
+
+        container.innerHTML += `
+            <article class="support-request-item">
+
+                <h4>${safeText(request.type)}</h4>
+
+                <p>${safeText(request.message)}</p>
+
+                <p>
+                    <strong>Name:</strong> ${safeText(request.name)}
+                </p>
+
+                <p>
+                    <strong>Email:</strong> ${safeText(request.email)}
+                </p>
+
+                <p>
+                    <strong>Status:</strong> ${safeText(request.status)}
+                </p>
+
+                <small>${safeText(request.date)}</small>
+
+            </article>
+        `;
+
     });
-  }
+}
+    // 16. Submit Help & Support questions
+    function initSupportForm() {
 
-  function start() {
-    initDashboardNavigation();
-    initProfileForm();
-    initActions();
-    initStorageSync();
-    renderBookings();
-    renderFavorites();
-    renderUser();
-    // Support requests are rendered when the support form is initialized.
-  }
+        const supportForm = getElement("#supportForm");
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", start);
-  } else {
-    start();
-  }
+        if (!supportForm) {
+            return;
+        }
 
-  // Useful for checking the saved data from the browser console.
-  window.RoyalHotelDashboard = {
-    getBookings: () => readArray(STORAGE.bookings),
-    getFavorites: () => readArray(STORAGE.favorites),
-    getUser: () => readUser()
-  };
+        supportForm.addEventListener("submit", function (event) {
+
+            event.preventDefault();
+
+            const topic = getElement("#supportTopic").value;
+            const question = getElement("#supportQuestion").value.trim();
+
+            if (!topic || !question) {
+                return;
+            }
+
+            const requests = readList(STORAGE.support);
+
+            requests.push({
+                topic: topic,
+                question: question,
+                date: new Date().toLocaleString()
+            });
+
+            if (saveData(STORAGE.support, requests)) {
+
+                supportForm.reset();
+
+                if (getElement("#supportMessage")) {
+                    getElement("#supportMessage").textContent =
+                        "Your question has been saved.";
+                }
+
+                renderSupportRequests();
+            }
+        });
+
+        renderSupportRequests();
+    }
+        // 17. Dashboard navigation
+    function initDashboardNavigation() {
+
+        document.addEventListener("click", function (event) {
+
+            // Click anywhere inside a navigation button
+            const navButton = event.target.closest(
+                ".dashboard-nav-link[data-page]"
+            );
+
+            if (navButton) {
+                showPage(navButton.dataset.page);
+                return;
+            }
+
+            // View all bookings / View favorites buttons
+            const goButton = event.target.closest("[data-go]");
+
+            if (goButton) {
+                showPage(goButton.dataset.go);
+                return;
+            }
+
+            // Booking filter buttons
+            const filterButton = event.target.closest(".filter-btn");
+
+            if (filterButton) {
+                activeBookingFilter = filterButton.dataset.bookingFilter;
+                renderBookings();
+            }
+        });
+    }
+
+    // 18. Handle all dashboard actions
+    function initActions() {
+
+        document.addEventListener("click", function (event) {
+
+            // Add or remove a favorite
+            const favoriteButton = event.target.closest(
+                ".favorite-btn[data-room-id]"
+            );
+
+            if (favoriteButton) {
+
+                const roomId = favoriteButton.dataset.roomId.toLowerCase();
+
+                if (!ROOMS[roomId]) {
+                    return;
+                }
+
+                if (favorites.includes(roomId)) {
+
+                    favorites = favorites.filter(function (id) {
+                        return id !== roomId;
+                    });
+
+                } else {
+
+                    favorites.push(roomId);
+                }
+
+                saveFavorites();
+                renderFavorites();
+
+                return;
+            }
+
+            // Remove a favorite from the dashboard
+            const removeFavorite = event.target.closest(
+                '[data-action="remove-favorite"]'
+            );
+
+            if (removeFavorite) {
+
+                const roomId = removeFavorite.dataset.roomId;
+
+                favorites = favorites.filter(function (id) {
+                    return id !== roomId;
+                });
+
+                saveFavorites();
+                renderFavorites();
+
+                return;
+            }
+
+            // Cancel a booking
+            const cancelButton = event.target.closest(
+                '[data-action="cancel-booking"]'
+            );
+
+            if (cancelButton) {
+
+                const reference = cancelButton.dataset.ref;
+
+                const answer = confirm(
+                    "Are you sure you want to cancel this reservation?"
+                );
+
+                if (!answer) {
+                    return;
+                }
+
+                bookings = readList(STORAGE.bookings);
+
+                const booking = bookings.find(function (item) {
+                    return String(item.ref || item.id || "") === reference;
+                });
+
+                if (booking) {
+
+                    booking.cancelled = true;
+
+                    saveBookings();
+                    renderBookings();
+                }
+
+                return;
+            }
+
+            // Delete a booking
+            const deleteButton = event.target.closest(
+                '[data-action="delete-booking"]'
+            );
+
+            if (deleteButton) {
+
+                const reference = deleteButton.dataset.ref;
+
+                const answer = confirm(
+                    "Delete this booking record from this browser?"
+                );
+
+                if (!answer) {
+                    return;
+                }
+
+                bookings = readList(STORAGE.bookings);
+
+                bookings = bookings.filter(function (item) {
+                    return String(item.ref || item.id || "") !== reference;
+                });
+
+                saveBookings();
+                renderBookings();
+
+                return;
+            }
+
+            // Delete account
+            const deleteAccountButton = event.target.closest(
+                '[data-action="delete-account"]'
+            );
+
+            if (deleteAccountButton) {
+
+                const answer = confirm(
+                    "Delete your bookings, favorites, profile, photo and support requests?"
+                );
+
+                if (!answer) {
+                    return;
+                }
+
+                // Delete all Royal Hotel saved data
+                Object.values(STORAGE).forEach(function (key) {
+                    localStorage.removeItem(key);
+                });
+
+                window.location.href = "login.html";
+            }
+        });
+    }
+
+    // 19. Update dashboard when LocalStorage changes in another tab
+    function initStorageSync() {
+
+        window.addEventListener("storage", function (event) {
+
+            if (!event.key || Object.values(STORAGE).includes(event.key)) {
+
+                bookings = readList(STORAGE.bookings);
+                favorites = readList(STORAGE.favorites);
+                user = readUser();
+
+                renderBookings();
+                renderFavorites();
+                renderUser();
+                renderSupportRequests();
+            }
+        });
+    }
+
+    // 20. Start the dashboard
+    function startDashboard() {
+
+        initDashboardNavigation();
+
+        initActions();
+
+        initProfileForm();
+
+        initSupportForm();
+
+        initStorageSync();
+
+        renderBookings();
+
+        renderFavorites();
+
+        renderUser();
+    }
+
+    // Wait until the HTML is ready
+    if (document.readyState === "loading") {
+
+        document.addEventListener("DOMContentLoaded", startDashboard);
+
+    } else {
+
+        startDashboard();
+    }
+
+    // Functions available in the browser console
+    window.RoyalHotelDashboard = {
+
+        getBookings: function () {
+            return readList(STORAGE.bookings);
+        },
+
+        getFavorites: function () {
+            return readList(STORAGE.favorites);
+        },
+
+        getUser: function () {
+            return readUser();
+        }
+    };
+
 })();
