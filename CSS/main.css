@@ -156,3 +156,214 @@
         box-sizing: border-box;
     }
 }
+
+
+/* ================= BOOKING MODAL ================= */
+
+.booking-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 9999;
+    overflow-y: auto;
+}
+
+.booking-overlay.active {
+    display: flex;
+}
+
+.booking-modal {
+    background: #fff;
+    width: 100%;
+    max-width: 650px;
+    padding: 35px;
+    border-radius: 15px;
+    position: relative;
+    max-height: 90vh;
+    overflow-y: auto;
+    color: #222;
+}
+
+.close-booking {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    border: none;
+    background: none;
+    font-size: 30px;
+    cursor: pointer;
+    color: #555;
+}
+
+.booking-modal-header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.booking-modal-header p {
+    color: #b18a55;
+    letter-spacing: 3px;
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.booking-modal-header h2 {
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+.booking-modal-header span {
+    color: #777;
+    font-size: 14px;
+}
+
+/* Selected Room */
+
+.selected-room {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px;
+    background: #f7f5f1;
+    border-radius: 10px;
+    margin-bottom: 25px;
+}
+
+.selected-room img {
+    width: 110px;
+    height: 85px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.selected-room h3 {
+    font-size: 18px;
+    margin-bottom: 7px;
+}
+
+.selected-room p {
+    color: #a47c48;
+    margin: 0;
+}
+
+/* Form Fields */
+
+.booking-form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.booking-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.booking-field label {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.booking-field input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    outline: none;
+    font-size: 14px;
+}
+
+.booking-field input:focus {
+    border-color: #b18a55;
+}
+
+/* Price Summary */
+
+.booking-final-summary {
+    background: #f7f5f1;
+    padding: 18px;
+    border-radius: 10px;
+    margin-top: 25px;
+}
+
+.booking-final-summary div {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+    font-size: 14px;
+}
+
+.booking-final-summary .booking-grand-total {
+    border-top: 1px solid #ddd;
+    padding-top: 15px;
+    margin: 0;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+.booking-grand-total strong {
+    color: #a47c48;
+}
+
+/* Confirm Button */
+
+.confirm-booking-btn {
+    width: 100%;
+    padding: 14px;
+    margin-top: 20px;
+    border: none;
+    border-radius: 7px;
+    background: #a47c48;
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.confirm-booking-btn:hover {
+    background: #856137;
+}
+
+.booking-note {
+    text-align: center;
+    color: #888;
+    font-size: 12px;
+    margin-top: 12px;
+}
+
+/* Responsive */
+
+@media (max-width: 576px) {
+
+    .booking-overlay {
+        padding: 10px;
+        align-items: center;
+    }
+
+    .booking-modal {
+        padding: 25px 18px;
+        max-height: 95vh;
+    }
+
+    .booking-modal-header h2 {
+        font-size: 22px;
+    }
+
+    .booking-form-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .selected-room img {
+        width: 90px;
+        height: 75px;
+    }
+
+}

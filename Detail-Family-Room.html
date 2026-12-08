@@ -324,9 +324,9 @@
 
                                 </div>
 
-                                <button type="submit" class="reserve-btn">
-                                    Reserve this room
-                                </button>
+                                <button type="button" class="reserve-btn">
+    Reserve this room
+</button>
 
                             </form>
 
@@ -358,6 +358,111 @@
             <a href="terms.html">Terms &amp; conditions</a>
         </div>
     </footer>
+
+
+
+    <!-- ================= BOOKING MODAL ================= -->
+
+<div class="booking-overlay" id="bookingOverlay">
+
+    <div class="booking-modal">
+
+        <button type="button" class="close-booking" id="closeBooking">
+            &times;
+        </button>
+
+        <div class="booking-modal-header">
+            <p>YOUR STAY</p>
+            <h2>Complete Your Booking</h2>
+            <span>We look forward to welcoming you.</span>
+        </div>
+
+        <!-- Room Information -->
+        <div class="selected-room">
+
+            <img src="" alt="Selected Room" id="bookingRoomImage">
+
+            <div>
+                <h3 id="bookingRoomName"></h3>
+                <p id="bookingRoomPrice"></p>
+            </div>
+
+        </div>
+
+        <!-- Booking Form -->
+        <form id="bookingForm">
+
+            <div class="booking-form-grid">
+
+                <div class="booking-field">
+                    <label for="guestName">Full Name</label>
+                    <input type="text" id="guestName" required
+                        placeholder="Enter your full name">
+                </div>
+
+                <div class="booking-field">
+                    <label for="guestEmail">Email Address</label>
+                    <input type="email" id="guestEmail" required
+                        placeholder="Enter your email">
+                </div>
+
+                <div class="booking-field">
+                    <label for="guestPhone">Phone Number</label>
+                    <input type="tel" id="guestPhone" required
+                        placeholder="Enter your phone number">
+                </div>
+
+                <div class="booking-field">
+                    <label for="checkIn">Check-in Date</label>
+                    <input type="date" id="checkIn" required>
+                </div>
+
+                <div class="booking-field">
+                    <label for="bookingNights">Number of Nights</label>
+                    <input type="number" id="bookingNights"
+                        min="1" step="1" value="1" required>
+                </div>
+
+                <div class="booking-field">
+                    <label for="checkOut">Check-out Date</label>
+                    <input type="date" id="checkOut" readonly>
+                </div>
+
+            </div>
+
+            <!-- Price Summary -->
+            <div class="booking-final-summary">
+
+                <div>
+                    <span>Subtotal</span>
+                    <strong id="bookingSubtotal">£0.00</strong>
+                </div>
+
+                <div>
+                    <span>Taxes & Service (10%)</span>
+                    <strong id="bookingTaxes">£0.00</strong>
+                </div>
+
+                <div class="booking-grand-total">
+                    <span>Total Price</span>
+                    <strong id="bookingTotal">£0.00</strong>
+                </div>
+
+            </div>
+
+            <button type="submit" class="confirm-booking-btn">
+                Confirm Booking
+            </button>
+
+            <p class="booking-note">
+                Your booking details will be saved successfully.
+            </p>
+
+        </form>
+
+    </div>
+
+</div>
     <script src="JS/Mahmoud.js"></script>
         <script src="JS/bootstrap.bundle.min.js"></script>
     <script src="JS/Amr.js"></script>
