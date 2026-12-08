@@ -14,7 +14,7 @@
 .profile-hero {
   width: 100%;
   min-height: clamp(150px, 18vw, 215px);
-  background-image: url("Images/Img/Exterior\ 1.png");
+  background-image: url("../Images/Img/8-point\ spacin.png");;
   background-position: center;
   background-size: cover;
   background-repeat: no-repeat;
@@ -26,7 +26,7 @@
     min-height: 0;
     aspect-ratio: 1920 / 310; /* Replace with your image's actual ratio */
 
-    background-image: url("Images/Img/Exterior\ 1.png");
+    background-image: url("../Images/Img/8-point\ spacin.png");
     background-position: center;
     background-size: 100% 100%;
     background-repeat: no-repeat;

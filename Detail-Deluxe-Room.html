@@ -14,67 +14,66 @@
     <link rel="stylesheet" href="CSS/main.css">
     <link rel="stylesheet" href="CSS/theme.css">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
-      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"> 
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
 </head>
 
 <body>
 
 
     <!-- Help Button -->
-<button id="helpButton" class="help-button" type="button"
-        aria-label="Help" aria-expanded="false">
-    i
-</button>
+    <button id="helpButton" class="help-button" type="button" aria-label="Help" aria-expanded="false">
+        i
+    </button>
 
-<!-- Help Form -->
-<div id="helpPanel" class="help-panel" aria-hidden="true">
+    <!-- Help Form -->
+    <div id="helpPanel" class="help-panel" aria-hidden="true">
 
-    <div class="help-header">
-        <div>
-            <h3>How can we help?</h3>
-            <p>Send us your question or complaint</p>
+        <div class="help-header">
+            <div>
+                <h3>How can we help?</h3>
+                <p>Send us your question or complaint</p>
+            </div>
+
+            <button id="closeHelp" class="close-help" type="button" aria-label="Close">
+                &times;
+            </button>
         </div>
 
-        <button id="closeHelp" class="close-help" type="button"
-                aria-label="Close">
-            &times;
-        </button>
+        <form id="helpForm">
+
+            <label for="helpName">Your Name</label>
+            <input type="text" id="helpName" placeholder="Enter your name" required>
+
+            <label for="helpEmail">Email Address</label>
+            <input type="email" id="helpEmail" placeholder="Enter your email" required>
+
+            <label for="helpType">Request Type</label>
+            <select id="helpType" required>
+                <option value="">Choose request type</option>
+                <option value="Help">Help</option>
+                <option value="Complaint">Complaint</option>
+                <option value="Inquiry">Inquiry</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <label for="helpMessage">Your Message</label>
+            <textarea id="helpMessage" rows="4" placeholder="Write your message here..." required></textarea>
+
+            <button type="submit" class="send-help">
+                Send Message
+            </button>
+
+            <p id="helpSuccess" class="help-success" role="status">
+                Your message has been saved successfully!
+            </p>
+
+        </form>
     </div>
-
-    <form id="helpForm">
-
-        <label for="helpName">Your Name</label>
-        <input type="text" id="helpName" placeholder="Enter your name" required>
-
-        <label for="helpEmail">Email Address</label>
-        <input type="email" id="helpEmail" placeholder="Enter your email" required>
-
-        <label for="helpType">Request Type</label>
-        <select id="helpType" required>
-            <option value="">Choose request type</option>
-            <option value="Help">Help</option>
-            <option value="Complaint">Complaint</option>
-            <option value="Inquiry">Inquiry</option>
-            <option value="Other">Other</option>
-        </select>
-
-        <label for="helpMessage">Your Message</label>
-        <textarea id="helpMessage" rows="4"
-                  placeholder="Write your message here..." required></textarea>
-
-        <button type="submit" class="send-help">
-            Send Message
-        </button>
-
-        <p id="helpSuccess" class="help-success" role="status">
-            Your message has been saved successfully!
-        </p>
-
-    </form>
-</div>
     <!-- ========== Header ========== -->
     <header class="site-header">
         <nav class="navbar navbar-expand-lg" aria-label="Main navigation">
@@ -132,159 +131,155 @@
                         Book your stay
                     </a>
                     <!-- Mobile Menu -->
-                    <button class="navbar-toggler in-res border-0 shadow-none gggggg" type="button" data-bs-toggle="collapse"
-                        data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false"
-                        aria-label="Toggle navigation">
+                    <button class="navbar-toggler in-res border-0 shadow-none gggggg" type="button"
+                        data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar"
+                        aria-expanded="false" aria-label="Toggle navigation">
                         <i class="fa-solid fa-bars gmes"></i>
                     </button>
                 </div>
             </div>
         </nav>
     </header>
-<main class="Detail">
+    <main class="Detail">
 
-<!-- ================= ROOM DETAILS HERO ================= -->
+        <!-- ================= ROOM DETAILS HERO ================= -->
 
-<section class="room-gallery-section">
+        <section class="room-gallery-section">
 
-    <div class="container">
+            <div class="container">
 
-        <!-- Room Header -->
-        <div class="room-header">
+                <!-- Room Header -->
+                <div class="room-header">
 
-            <div class="room-heading">
+                    <div class="room-heading">
 
-                <div class="breadcrumb">
-                    <span>Rooms & suites</span>
-                    <span>/</span>
-                    <span>Deluxe Room</span>
-                </div>
+                        <div class="breadcrumb">
+                            <span>Rooms & suites</span>
+                            <span>/</span>
+                            <span>Deluxe Room</span>
+                        </div>
 
-                <p class="room-collection">THE ROYAL COLLECTION</p>
+                        <p class="room-collection">THE ROYAL COLLECTION</p>
 
-                <h1>Deluxe Room</h1>
+                        <h1>Deluxe Room</h1>
 
-                <p class="room-meta">
-                    36 m² <span>·</span>
-                    2 guests <span>·</span>
-                    1 king bed <span>·</span>
-                    Garden view
-                </p>
+                        <p class="room-meta">
+                            36 m² <span>·</span>
+                            2 guests <span>·</span>
+                            1 king bed <span>·</span>
+                            Garden view
+                        </p>
 
-            </div>
+                    </div>
 
-            <!-- Price -->
-            <div class="room-header-price">
+                    <!-- Price -->
+                    <div class="room-header-price">
 
-                <h3>From £180</h3>
+                        <h3>From £180</h3>
 
-                <p>per room, per night</p>
+                        <p>per room, per night</p>
 
-           <!-- Standard Room -->
-<button type="button" class="favorite-btn" data-room-id="deluxe">
-  ♡ Save to favorites
-</button>
-            </div>
-
-        </div>
-
-
-        <!-- Main Gallery -->
-        <div class="room-gallery">
-
-            <!-- Main Image -->
-            <div class="main-room-image">
-
-                <img src="Images/Img/Deluxe.png"
-                     alt="Deluxe Room Main View">
-
-            </div>
-
-            <!-- Small Images -->
-            <div class="room-gallery-thumbnails">
-
-                <div class="thumbnail">
-                    <img src="Images/Img/Standard.png"
-                         alt="Deluxe Room Bedroom View">
-                </div>
-
-                <div class="thumbnail">
-                    <img src="Images/Img/Executive.png"
-                         alt="Deluxe Room Living Area">
-                </div>
-
-                <div class="thumbnail">
-                    <img src="Images/Img/Spa.png"
-                         alt="Deluxe Room Bathroom">
-                </div>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-<!-- ================= ROOM DETAILS SECTION ================= -->
-
-<section class="room-details-section">
-
-    <div class="container">
-
-        <div class="row">
-
-            <!-- LEFT: Room Information -->
-            <div class="col-12 col-lg-7 room-description">
-
-                <h2>Room to unwind.</h2>
-
-                <p class="room-intro">
-                    Soft morning light, thoughtful details and a view of our private
-                    garden. Our Deluxe Room brings together timeless London character
-                    and contemporary comfort, with a generous king bed, a quiet
-                    reading corner and a beautifully appointed marble bathroom.
-                </p>
-
-                <!-- Amenities -->
-                <div class="room-amenities">
-
-                    <h3>Everything you need</h3>
-
-                    <p>King-size bed with premium linen · Air conditioning</p>
-
-                    <p>Garden view · Blackout curtains</p>
-
-                    <p>Complimentary Wi-Fi · Smart TV</p>
-
-                    <p>Walk-in rain shower · Luxury bath amenities</p>
-
-                    <p>Nespresso coffee machine · In-room safe</p>
-
-                    <p>24-hour room service · Daily housekeeping</p>
+                        <!-- Standard Room -->
+                        <button type="button" class="favorite-btn" data-room-id="deluxe">
+                            ♡ Save to favorites
+                        </button>
+                    </div>
 
                 </div>
 
-                <!-- Important Information -->
-                <div class="room-good-to-know">
 
-                    <h3>Good to know</h3>
+                <!-- Main Gallery -->
+                <div class="room-gallery">
 
-                    <p>
-                        Check-in from 3:00 PM · Check-out by 11:00 AM
-                        <br>
-                        Non-smoking room. Pets are not permitted.
-                        <br>
-                        Free cancellation until 15 Dec on our flexible rate.
-                    </p>
+                    <!-- Main Image -->
+                    <div class="main-room-image">
+
+                        <img src="Images/Img/Deluxe.png" alt="Deluxe Room Main View">
+
+                    </div>
+
+                    <!-- Small Images -->
+                    <div class="room-gallery-thumbnails">
+
+                        <div class="thumbnail">
+                            <img src="Images/Img/Standard.png" alt="Deluxe Room Bedroom View">
+                        </div>
+
+                        <div class="thumbnail">
+                            <img src="Images/Img/Executive.png" alt="Deluxe Room Living Area">
+                        </div>
+
+                        <div class="thumbnail">
+                            <img src="Images/Img/Spa.png" alt="Deluxe Room Bathroom">
+                        </div>
+
+                    </div>
 
                 </div>
 
             </div>
 
+        </section>
 
-            <!-- RIGHT: Booking Card -->
-            <div class="col-12 col-lg-5 booking-column">
+        <!-- ================= ROOM DETAILS SECTION ================= -->
+
+        <section class="room-details-section">
+
+            <div class="container">
+
+                <div class="row">
+
+                    <!-- LEFT: Room Information -->
+                    <div class="col-12 col-lg-7 room-description">
+
+                        <h2>Room to unwind.</h2>
+
+                        <p class="room-intro">
+                            Soft morning light, thoughtful details and a view of our private
+                            garden. Our Deluxe Room brings together timeless London character
+                            and contemporary comfort, with a generous king bed, a quiet
+                            reading corner and a beautifully appointed marble bathroom.
+                        </p>
+
+                        <!-- Amenities -->
+                        <div class="room-amenities">
+
+                            <h3>Everything you need</h3>
+
+                            <p>King-size bed with premium linen · Air conditioning</p>
+
+                            <p>Garden view · Blackout curtains</p>
+
+                            <p>Complimentary Wi-Fi · Smart TV</p>
+
+                            <p>Walk-in rain shower · Luxury bath amenities</p>
+
+                            <p>Nespresso coffee machine · In-room safe</p>
+
+                            <p>24-hour room service · Daily housekeeping</p>
+
+                        </div>
+
+                        <!-- Important Information -->
+                        <div class="room-good-to-know">
+
+                            <h3>Good to know</h3>
+
+                            <p>
+                                Check-in from 3:00 PM · Check-out by 11:00 AM
+                                <br>
+                                Non-smoking room. Pets are not permitted.
+                                <br>
+                                Free cancellation until 15 Dec on our flexible rate.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- RIGHT: Booking Card -->
+                    <div class="col-12 col-lg-5 booking-column">
 
                         <div class="room-booking-card">
 
@@ -323,9 +318,9 @@
 
                                 </div>
 
-                                <button type="submit" class="reserve-btn">
-                                    Reserve this room
-                                </button>
+<button type="button" class="reserve-btn">
+    Reserve this room
+</button>
 
                             </form>
 
@@ -335,13 +330,13 @@
 
                         </div>
 
-    </div>
+                    </div>
 
-</section>
+        </section>
 
 
-</main>
-  <!-- ========== Footer ========== -->
+    </main>
+    <!-- ========== Footer ========== -->
     <footer class="site-footer">
         <p class="footer-brand">ROYAL HOTEL</p>
         <p class="footer-slogan">A place to arrive. A feeling to return to.</p>
@@ -358,9 +353,113 @@
         </div>
     </footer>
 
+
+    <!-- ================= BOOKING MODAL ================= -->
+
+<div class="booking-overlay" id="bookingOverlay">
+
+    <div class="booking-modal">
+
+        <button type="button" class="close-booking" id="closeBooking">
+            &times;
+        </button>
+
+        <div class="booking-modal-header">
+            <p>YOUR STAY</p>
+            <h2>Complete Your Booking</h2>
+            <span>We look forward to welcoming you.</span>
+        </div>
+
+        <!-- Room Information -->
+        <div class="selected-room">
+
+            <img src="" alt="Selected Room" id="bookingRoomImage">
+
+            <div>
+                <h3 id="bookingRoomName"></h3>
+                <p id="bookingRoomPrice"></p>
+            </div>
+
+        </div>
+
+        <!-- Booking Form -->
+        <form id="bookingForm">
+
+            <div class="booking-form-grid">
+
+                <div class="booking-field">
+                    <label for="guestName">Full Name</label>
+                    <input type="text" id="guestName" required
+                        placeholder="Enter your full name">
+                </div>
+
+                <div class="booking-field">
+                    <label for="guestEmail">Email Address</label>
+                    <input type="email" id="guestEmail" required
+                        placeholder="Enter your email">
+                </div>
+
+                <div class="booking-field">
+                    <label for="guestPhone">Phone Number</label>
+                    <input type="tel" id="guestPhone" required
+                        placeholder="Enter your phone number">
+                </div>
+
+                <div class="booking-field">
+                    <label for="checkIn">Check-in Date</label>
+                    <input type="date" id="checkIn" required>
+                </div>
+
+                <div class="booking-field">
+                    <label for="bookingNights">Number of Nights</label>
+                    <input type="number" id="bookingNights"
+                        min="1" step="1" value="1" required>
+                </div>
+
+                <div class="booking-field">
+                    <label for="checkOut">Check-out Date</label>
+                    <input type="date" id="checkOut" readonly>
+                </div>
+
+            </div>
+
+            <!-- Price Summary -->
+            <div class="booking-final-summary">
+
+                <div>
+                    <span>Subtotal</span>
+                    <strong id="bookingSubtotal">£0.00</strong>
+                </div>
+
+                <div>
+                    <span>Taxes & Service (10%)</span>
+                    <strong id="bookingTaxes">£0.00</strong>
+                </div>
+
+                <div class="booking-grand-total">
+                    <span>Total Price</span>
+                    <strong id="bookingTotal">£0.00</strong>
+                </div>
+
+            </div>
+
+            <button type="submit" class="confirm-booking-btn">
+                Confirm Booking
+            </button>
+
+            <p class="booking-note">
+                Your booking details will be saved successfully.
+            </p>
+
+        </form>
+
+    </div>
+
+</div>
     <script src="JS/bootstrap.bundle.min.js"></script>
     <script src="JS/Amr.js"></script>
     <script src="JS/theme.js"></script>
-      <script src="JS/Mahmoud.js"></script>
+    <script src="JS/Mahmoud.js"></script>
 </body>
+
 </html>

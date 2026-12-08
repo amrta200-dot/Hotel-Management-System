@@ -286,141 +286,6 @@
             </div>
 
 
-            <!-- RIGHT: Booking Card -->
-            <div class="col-12 col-lg-5 booking-column">
-
-                <div class="room-booking-card">
-
-                    <h3>Make yourself at home.</h3>
-
-                    <h4>£195 / night</h4>
-
-                    <form class="room-reservation-form">
-
-                        <div class="form-group">
-                            <label for="room-checkin">Check-in</label>
-                            <input type="date"
-                                   id="room-checkin"
-                                   name="checkin">
-
-                        <p class="room-collection">THE ROYAL COLLECTION</p>
-
-                        <h1>Standard Room</h1>
-
-                        <p class="room-meta">
-                            36 m² <span>·</span>
-                            2 guests <span>·</span>
-                            1 king bed <span>·</span>
-                            Garden view
-                        </p>
-
-                    </div>
-
-                    <!-- Price -->
-                    <div class="room-header-price">
-
-                        <h3>From £120</h3>
-
-                        <p>per room, per night</p>
-
-                        <button type="button" class="favorite-btn">
-                            ♡ &nbsp; Save to favorites
-                        </button>
-
-                    </div>
-
-                </div>
-
-
-                <!-- Main Gallery -->
-                <div class="room-gallery">
-
-                    <!-- Main Image -->
-                    <div class="main-room-image">
-
-                        <img src="Images/Img/Executive.png" alt="Standard Room Main View">
-
-                    </div>
-
-                    <!-- Small Images -->
-                    <div class="room-gallery-thumbnails">
-
-                        <div class="thumbnail">
-                            <img src="Images/Img/Family.png" alt="Standard Room Bedroom View">
-                        </div>
-
-                        <div class="thumbnail">
-                            <img src="Images/Img/Executive.png" alt="Standard Room Living Area">
-                        </div>
-                        <div class="thumbnail">
-                            <img src="Images/Img/Spa.png" alt="Standard Room Bathroom">
-                        </div>
-
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </section>
-
-        <!-- ================= ROOM DETAILS SECTION ================= -->
-
-        <section class="room-details-section">
-
-            <div class="container">
-
-                <div class="row">
-
-                    <!-- LEFT: Room Information -->
-                    <div class="col-12 col-lg-7 room-description">
-
-                        <h2>Room to unwind.</h2>
-
-                        <p class="room-intro">
-                            Soft morning light, thoughtful details and a view of our private
-                            garden. Our Deluxe Room brings together timeless London character
-                            and contemporary comfort, with a generous king bed, a quiet
-                            reading corner and a beautifully appointed marble bathroom.
-                        </p>
-
-                        <!-- Amenities -->
-                        <div class="room-amenities">
-
-                            <h3>Everything you need</h3>
-
-                            <p>King-size bed with premium linen · Air conditioning</p>
-
-                            <p>Garden view · Blackout curtains</p>
-
-                            <p>Complimentary Wi-Fi · Smart TV</p>
-
-                            <p>Walk-in rain shower · Luxury bath amenities</p>
-
-                            <p>Nespresso coffee machine · In-room safe</p>
-
-                            <p>24-hour room service · Daily housekeeping</p>
-
-                        </div>
-
-                        <!-- Important Information -->
-                        <div class="room-good-to-know">
-
-                            <h3>Good to know</h3>
-
-                            <p>
-                                Check-in from 3:00 PM · Check-out by 11:00 AM
-                                <br>
-                                Non-smoking room. Pets are not permitted.
-                                <br>
-                                Free cancellation until 15 Dec on our flexible rate.
-                            </p>
-
-                        </div>
-
-                    </div>
-
 
                     <!-- RIGHT: Booking Card -->
                     <div class="col-12 col-lg-5 booking-column">
@@ -463,9 +328,9 @@
 
                                 </div>
 
-                                <button type="submit" class="reserve-btn">
-                                    Reserve this room
-                                </button>
+                               <button type="button" class="reserve-btn">
+    Reserve this room
+</button>
 
                             </form>
 
@@ -498,6 +363,112 @@
             <a href="terms.html">Terms &amp; conditions</a>
         </div>
     </footer>
+
+
+
+    <!-- ================= BOOKING MODAL ================= -->
+
+<div class="booking-overlay" id="bookingOverlay">
+
+    <div class="booking-modal">
+
+        <button type="button" class="close-booking" id="closeBooking">
+            &times;
+        </button>
+
+        <div class="booking-modal-header">
+            <p>YOUR STAY</p>
+            <h2>Complete Your Booking</h2>
+            <span>We look forward to welcoming you.</span>
+        </div>
+
+        <!-- Room Information -->
+        <div class="selected-room">
+
+            <img src="" alt="Selected Room" id="bookingRoomImage">
+
+            <div>
+                <h3 id="bookingRoomName"></h3>
+                <p id="bookingRoomPrice"></p>
+            </div>
+
+        </div>
+
+        <!-- Booking Form -->
+        <form id="bookingForm">
+
+            <div class="booking-form-grid">
+
+                <div class="booking-field">
+                    <label for="guestName">Full Name</label>
+                    <input type="text" id="guestName" required
+                        placeholder="Enter your full name">
+                </div>
+
+                <div class="booking-field">
+                    <label for="guestEmail">Email Address</label>
+                    <input type="email" id="guestEmail" required
+                        placeholder="Enter your email">
+                </div>
+
+                <div class="booking-field">
+                    <label for="guestPhone">Phone Number</label>
+                    <input type="tel" id="guestPhone" required
+                        placeholder="Enter your phone number">
+                </div>
+
+                <div class="booking-field">
+                    <label for="checkIn">Check-in Date</label>
+                    <input type="date" id="checkIn" required>
+                </div>
+
+                <div class="booking-field">
+                    <label for="bookingNights">Number of Nights</label>
+                    <input type="number" id="bookingNights"
+                        min="1" step="1" value="1" required>
+                </div>
+
+                <div class="booking-field">
+                    <label for="checkOut">Check-out Date</label>
+                    <input type="date" id="checkOut" readonly>
+                </div>
+
+            </div>
+
+            <!-- Price Summary -->
+            <div class="booking-final-summary">
+
+                <div>
+                    <span>Subtotal</span>
+                    <strong id="bookingSubtotal">£0.00</strong>
+                </div>
+
+                <div>
+                    <span>Taxes & Service (10%)</span>
+                    <strong id="bookingTaxes">£0.00</strong>
+                </div>
+
+                <div class="booking-grand-total">
+                    <span>Total Price</span>
+                    <strong id="bookingTotal">£0.00</strong>
+                </div>
+
+            </div>
+
+            <button type="submit" class="confirm-booking-btn">
+                Confirm Booking
+            </button>
+
+            <p class="booking-note">
+                Your booking details will be saved successfully.
+            </p>
+
+        </form>
+
+    </div>
+
+</div>
+
 
     <script src="JS/Mahmoud.js"></script>
         <script src="JS/bootstrap.bundle.min.js"></script>
