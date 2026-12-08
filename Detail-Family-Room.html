@@ -284,69 +284,54 @@
             <!-- RIGHT: Booking Card -->
             <div class="col-12 col-lg-5 booking-column">
 
-                <div class="room-booking-card">
+                        <div class="room-booking-card">
 
-                    <h3>Make yourself at home.</h3>
+                            <h3>Make yourself at home.</h3>
 
-                    <h4>£365 / night</h4>
+                            <!-- Room Price -->
+                            <h4 class="room-price">£365 / night</h4>
 
-                    <form class="room-reservation-form">
+                            <form class="room-reservation-form">
 
-                        <div class="form-group">
-                            <label for="room-checkin">Check-in</label>
-                            <input type="date"
-                                   id="room-checkin"
-                                   name="checkin">
+                                <!-- Number of Nights -->
+                                <div class="form-group mb-3">
+                                    <label for="nights">Number of Nights</label>
+
+                                    <input type="number" class="form-control" name="nights" min="1" step="1" value="1"
+                                        required placeholder="Enter number of nights">
+                                </div>
+
+                                <!-- Price Summary -->
+                                <div class="booking-summary">
+
+                                    <div>
+                                        <span class="nights-details">1 night × £195</span>
+                                        <span class="subtotal">£195.00</span>
+                                    </div>
+
+                                    <div>
+                                        <span>Taxes & service (10%)</span>
+                                        <span class="taxes">£19.50</span>
+                                    </div>
+
+                                    <div class="total-price">
+                                        <span>Total</span>
+                                        <span class="total">£214.50</span>
+                                    </div>
+
+                                </div>
+
+                                <button type="submit" class="reserve-btn">
+                                    Reserve this room
+                                </button>
+
+                            </form>
+
+                            <p class="secure-booking">
+                                Secure booking · No hidden fees
+                            </p>
+
                         </div>
-
-                        <div class="form-group">
-                            <label for="room-checkout">Check-out</label>
-                            <input type="date"
-                                   id="room-checkout"
-                                   name="checkout">
-                        </div>
-
-                        <div class="form-group">
-                          <label for="guests">Guests</label>
-        <input type="number" id="guests" name="guests"
-               min="1" value="2">
-                        </div>
-
-                        <!-- Price Summary -->
-                        <div class="booking-summary">
-
-                            <div>
-                                <span>3 nights × £365</span>
-                                <span>£1,095.00</span>
-                            </div>
-
-                            <div>
-                                <span>Taxes & service (10%)</span>
-                                <span>£109.50</span>
-                            </div>
-
-                            <div class="total-price">
-                                <span>Total</span>
-                                <span>£1,204.50</span>
-                            </div>
-
-                        </div>
-
-                        <button type="submit" class="reserve-btn">
-                            Reserve this room
-                        </button>
-
-                    </form>
-
-                    <p class="secure-booking">
-                        Secure booking · No hidden fees
-                    </p>
-
-                </div>
-
-            </div>
-
-        </div>
 
     </div>
 

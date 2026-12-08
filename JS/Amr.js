@@ -63,3 +63,57 @@ helpForm.onsubmit = function (e) {
     // Close Form
     helpPanel.style.display = "none";
 };
+
+
+// Get All Booking Cards
+let bookingCards = document.querySelectorAll(".room-booking-card");
+
+bookingCards.forEach(function (card) {
+
+    // Get Elements
+    let price = card.querySelector(".room-price");
+    let nightsInput = card.querySelector('input[name="nights"]');
+
+    let nightsText = card.querySelector(".nights-details");
+    let subtotalText = card.querySelector(".subtotal");
+    let taxText = card.querySelector(".taxes");
+    let totalText = card.querySelector(".total");
+
+    // Get Room Price
+    let roomPrice = parseFloat(price.textContent.replace("£", ""));
+
+    // Calculate Price
+    function calculatePrice() {
+
+        
+
+        let nights = Number(nightsInput.value);
+
+        if (nights < 1 || nightsInput.value === "") {
+            nights = 1;
+            nightsInput.value = 1;
+        }
+
+        let subtotal = roomPrice * nights;
+        let tax = subtotal * 0.10;
+        let total = subtotal + tax;
+
+        // Update Price Summary
+        nightsText.textContent = `${nights} nights × £${roomPrice}`;
+        subtotalText.textContent = `£${subtotal.toFixed(2)}`;
+        taxText.textContent = `£${tax.toFixed(2)}`;
+        totalText.textContent = `£${total.toFixed(2)}`;
+    }
+
+    // Allow Numbers Only
+    nightsInput.addEventListener("input", function () {
+        this.value = this.value.replace(/[^0-9]/g, "");
+        calculatePrice();
+    });
+
+    // Run Calculation
+    calculatePrice();
+
+});
+
+
