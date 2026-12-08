@@ -1,445 +1,291 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - Royal Hotel</title>
-    <link rel="stylesheet" href="CSS/all.min.css">
-    <link rel="stylesheet" href="CSS/bootstrap.min.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Dashboard | Royal Hotel</title>
 
-    <link rel="stylesheet" href="CSS/ROOM&Details&OFFERS-CSS/Room.css">
+  <link rel="stylesheet" href="CSS/all.min.css">
+  <link rel="stylesheet" href="CSS/bootstrap.min.css">
+  <link rel="stylesheet" href="Profile.css">
+  <link rel="stylesheet" href="CSS/main.css">
+  <link rel="stylesheet" href="CSS/login.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="Profile.css">
-    <link rel="stylesheet" href="CSS/login.css">
-    <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"> 
+  <style>
+    .profile-hero {
+      position: relative;
+      display: grid;
+      place-items: center;
+      min-height: clamp(155px, 18vw, 220px);
+      padding: 28px 16px;
+      text-align: center;
+      isolation: isolate;
+    }
+    .profile-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: rgba(20, 28, 23, .38);
+    }
+    .profile-hero-content h1 {
+      margin: 0 0 12px;
+      color: #fffaf0;
+      font: 500 clamp(38px, 5vw, 58px)/1.05 "Cormorant Garamond", Georgia, serif;
+    }
+    .profile-breadcrumb {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      color: #f4e6c8;
+      font: 500 14px Inter, Arial, sans-serif;
+    }
+    .profile-breadcrumb a { color: #fffaf0; text-decoration: none; }
+    .profile-breadcrumb a:hover { color: #c5a46d; }
+  </style>
 </head>
-
 <body>
 
-    <!-- ========== Header ========== -->
-    <header class="site-header">
-        <nav class="navbar navbar-expand-lg" aria-label="Main navigation">
-            <div class="container-fluid">
-                <a class="navbar-brand d-flex align-items-center gap-2" href="#">
-                    <i class="bi bi-flower1" style="color: #c9a56e; font-size: 1.8rem;"></i>
-                    <div>
-                        <span class="brand-text">ROYAL HOTEL</span>
-                        <span class="brand-sub">LUXURY &amp; LIFESTYLE</span>
-                    </div>
-                </a>
-                <!-- Navigation Links -->
-                <div class="collapse navbar-collapse" id="mainNavbar">
-                    <ul class="navbar-nav mx-auto">
-                        <li class="nav-item">
-                            <a class="nav-link" href="Home.html">Home</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="Room.html">Rooms</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="#">Services</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="Offer.html">Offers</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="index.html">Login</a>
-                        </li>
-                    </ul>
-                    <!-- Booking Button for Mobile -->
-                    <a class="btn btn-royal btn-gold mobile-book-btn" href="#">
-                        Book your stay
-                    </a>
-                </div>
-                <!-- Navbar Actions -->
-                <div class="navbar-actions">
-                    <!-- Language -->
-                    <a href="index-ar.html" class="nav-action language-btn" aria-label="Switch to Arabic"
-                        title="Switch language">
-                        <i class="fa-solid fa-globe"></i>
-                        <span>AR</span>
-                    </a>
-                    <!-- Dark Mode -->
-                    <button class="nav-action theme-btn" id="themeToggle" type="button" aria-label="Toggle dark mode"
-                        title="Toggle dark mode">
-                        <i class="fa-solid fa-moon" id="themeIcon"></i>
-                    </button>
-                    <!-- Profile -->
-                    <a href="profile.html" class="nav-action profile-btn" aria-label="My Profile" title="My Profile">
-                        <i class="fa-solid fa-user"></i>
-                    </a>
-                    <!-- Booking Button for Desktop -->
-                    <a class="btn btn-royal btn-gold btn-book desktop-book-btn" href="#">
-                        Book your stay
-                    </a>
-                    <!-- Mobile Menu -->
-                    <button class="navbar-toggler in-res border-0 shadow-none" type="button" data-bs-toggle="collapse"
-                        data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false"
-                        aria-label="Toggle navigation">
-                        <i class="fa-solid fa-bars"></i>
-                    </button>
-                </div>
-            </div>
-        </nav>
-    </header>
-
-
-
-<main class="Room profile-page">
-
-    <!-- Profile Header -->
-    <section class="profile-hero">
-        <div class="container">
-
-            <div class="profile-breadcrumb">
-                <a href="#">Home</a>
-                <span>/</span>
-                <span>My Profile</span>
-            </div>
-
-            <div class="profile-title">
-   
-                <h1 class="profile-subtitle" >My Profile</h1>
-                <p>Manage your personal information, bookings and preferences.</p>
-            </div>
-
-        </div>
-    </section>
-
-
-    <!-- Profile Dashboard -->
-    <section class="profile-dashboard container">
-
-        <div class="row g-4">
-
-            <!-- Sidebar -->
-            <aside class="col-12 col-lg-3">
-
-                <div class="profile-sidebar">
-
-                    <div class="sidebar-user">
-
-                        <div class="sidebar-avatar">
-                            <img src=""
-                                 class="profile-picture"
-                                 alt="Profile Picture">
-                        </div>
-
-                        <h3>Abdelrahman Ahmed</h3>
-                        <p>abdelrahman@example.com</p>
-
-                        <span class="member-badge">
-                            <i class="bi bi-gem"></i>
-                            Royal Member
-                        </span>
-
-                    </div>
-
-
-                    <nav class="profile-navigation">
-
-                        <span class="nav-label">ACCOUNT MENU</span>
-
-                        <a href="#personalInfo" class="profile-nav-link active">
-                            <i class="bi bi-person"></i>
-                            <span>Personal Information</span>
-                            <i class="bi bi-chevron-right"></i>
-                        </a>
-
-                        <a href="#bookings" class="profile-nav-link">
-                            <i class="bi bi-calendar2-check"></i>
-                            <span>My Bookings</span>
-                            <i class="bi bi-chevron-right"></i>
-                        </a>
-
-                        <a href="#favourites" class="profile-nav-link">
-                            <i class="bi bi-heart"></i>
-                            <span>Favourites</span>
-                            <i class="bi bi-chevron-right"></i>
-                        </a>
-
-                        <a href="#settings" class="profile-nav-link">
-                            <i class="bi bi-gear"></i>
-                            <span>Settings</span>
-                            <i class="bi bi-chevron-right"></i>
-                        </a>
-
-                    </nav>
-
-
-                    <div class="sidebar-logout">
-                        <a href="#">
-                            <i class="bi bi-box-arrow-right"></i>
-                            Log Out
-                        </a>
-                    </div>
-
-                    <div class="sidebar-decoration">
-                        <i class="bi bi-stars"></i>
-                        <p>Experience the art of exceptional hospitality.</p>
-                    </div>
-
-                </div>
-
-            </aside>
-
-
-            <!-- Main Profile Content -->
-            <div class="col-12 col-lg-9">
-
-                <!-- Personal Information -->
-                <section class="profile-card personal-card"
-                         id="personalInfo">
-
-                    <div class="profile-card-header">
-
-                        <div>
-                            <span class="card-subtitle">ACCOUNT DETAILS</span>
-                            <h2>Personal Information</h2>
-                        </div>
-
-                        <button type="button" class="edit-profile-btn">
-                            <i class="bi bi-pencil"></i>
-                            Edit Profile
-                        </button>
-
-                    </div>
-
-
-                    <div class="personal-content">
-
-                        <!-- Profile Picture -->
-                        <div class="profile-image-wrapper">
-
-                            <div class="profile-image">
-                                <img src="Images/profile.jpg"
-                                     class="profile-picture"
-                                     alt="Profile Picture">
-                            </div>
-
-                            <label for="profileUpload"
-                                   class="change-picture-btn"
-                                   title="Change Profile Picture">
-                                <i class="bi bi-camera-fill"></i>
-                            </label>
-
-                            <input type="file"
-                                   id="profileUpload"
-                                   accept="image/*"
-                                   hidden>
-
-                            <span class="photo-hint">Change Photo</span>
-
-                        </div>
-
-
-                        <!-- Personal Form -->
-                        <div class="profile-form">
-
-                            <div class="profile-input-group">
-                                <label for="fullName">Full Name</label>
-                                <input type="text"
-                                       id="fullName"
-                                       value="Abdelrahman Ahmed">
-                            </div>
-
-                            <div class="profile-input-group">
-                                <label for="email">Email Address</label>
-                                <input type="email"
-                                       id="email"
-                                       value="abdelrahman@example.com">
-                            </div>
-
-                            <div class="profile-input-group">
-                                <label for="phone">Phone Number</label>
-                                <input type="tel"
-                                       id="phone"
-                                       value="+20 112 345 6789">
-                            </div>
-
-                            <div class="profile-input-group">
-                                <label for="country">Country</label>
-                                <select id="country">
-                                    <option>Egypt</option>
-                                    <option>United Kingdom</option>
-                                    <option>United States</option>
-                                </select>
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                </section>
-
-
-                <!-- Recent Bookings -->
-                <section class="profile-card bookings-card"
-                         id="bookings">
-
-                    <div class="profile-card-header">
-
-                        <div>
-                            <span class="card-subtitle">YOUR STAYS</span>
-                            <h2>Recent Bookings</h2>
-                        </div>
-
-                        <a href="#" class="view-all">
-                            View All <i class="bi bi-arrow-right"></i>
-                        </a>
-
-                    </div>
-
-
-                    <div class="booking-row">
-
-                        <div class="booking-image">
-                            <img src="Images/Img/Deluxe.png"
-                                 alt="Deluxe Room">
-                        </div>
-
-                        <div class="booking-details">
-                            <h3>Deluxe Room</h3>
-
-                            <p>
-                                <i class="bi bi-calendar3"></i>
-                                18 Dec 2026 - 21 Dec 2026
-                            </p>
-
-                            <p>
-                                <i class="bi bi-people"></i>
-                                2 Adults
-                            </p>
-                        </div>
-
-                        <div class="booking-total">
-                            <h3>£940.50</h3>
-                            <span class="booking-status">Confirmed</span>
-                        </div>
-
-                        <a href="#" class="booking-arrow">
-                            <i class="bi bi-chevron-right"></i>
-                        </a>
-
-                    </div>
-
-                </section>
-
-
-                <!-- Favourite Rooms -->
-                <section class="profile-card favourites-card"
-                         id="favourites">
-
-                    <div class="profile-card-header">
-
-                        <div>
-                            <span class="card-subtitle">SAVED FOR LATER</span>
-                            <h2>Favourite Rooms</h2>
-                        </div>
-
-                        <a href="#" class="view-all">
-                            View All <i class="bi bi-arrow-right"></i>
-                        </a>
-
-                    </div>
-
-
-                    <div class="row g-3">
-
-                        <div class="col-12 col-md-4">
-                            <div class="favourite-room">
-
-                                <div class="favourite-image">
-                                    <img src="Images/Img/Deluxe.png"
-                                         alt="Deluxe Room">
-
-                                    <button class="remove-favourite"
-                                            type="button">
-                                        <i class="bi bi-heart-fill  hart"></i>
-                                    </button>
-                                </div>
-
-                                <h3>Deluxe Room</h3>
-                                <p>From £285 / night</p>
-
-                            </div>
-                        </div>
-
-
-                        <div class="col-12 col-md-4">
-                            <div class="favourite-room">
-
-                                <div class="favourite-image">
-                                    <img src="Images/Img/Executive.png"
-                                         alt="Executive Suite">
-
-                                    <button class="remove-favourite"
-                                            type="button">
-                                        <i class="bi bi-heart-fill"></i>
-                                    </button>
-                                </div>
-
-                                <h3>Executive Suite</h3>
-                                <p>From £430 / night</p>
-
-                            </div>
-                        </div>
-
-
-                        <div class="col-12 col-md-4">
-                            <div class="favourite-room">
-
-                                <div class="favourite-image">
-                                    <img src="Images/Img/Deluxe.png"
-                                         alt="Garden Suite">
-
-                                    <button class="remove-favourite"
-                                            type="button">
-                                        <i class="bi bi-heart-fill"></i>
-                                    </button>
-                                </div>
-
-                                <h3>Garden Suite</h3>
-                                <p>From £360 / night</p>
-
-                            </div>
-                        </div>
-
-                    </div>
-
-                </section>
-
-            </div>
-
+  <!-- Site navbar: uses the class names defined in CSS/main.css -->
+  <header class="site-header">
+    <nav class="navbar navbar-expand-lg" aria-label="Main navigation">
+      <div class="container-fluid">
+        <a class="brand d-flex align-items-center gap-2" href="Home.html">
+          <i class="bi bi-flower1" aria-hidden="true" style="color:#c5a46d;font-size:1.8rem"></i>
+          <span>
+            <span class="brand-name">ROYAL HOTEL</span>
+            <span class="brand-tagline">LUXURY &amp; LIFESTYLE</span>
+          </span>
+        </a>
+
+        <div class="collapse navbar-collapse" id="mainNavbar">
+          <ul class="navbar-nav mx-auto">
+            <li class="nav-item"><a class="nav-link" href="Home.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="Room.html">Rooms</a></li>
+            <li class="nav-item"><a class="nav-link" href="Services.html">Services</a></li>
+            <li class="nav-item"><a class="nav-link" href="Offer.html">Offers</a></li>
+            <li class="nav-item"><a class="nav-link active" href="Profile.html" aria-current="page">My Profile</a></li>
+          </ul>
         </div>
 
-    </section>
-
-</main>
-
-
-
-    <!-- ========== Footer ========== -->
-    <footer class="site-footer">
-        <p class="footer-brand">ROYAL HOTEL</p>
-        <p class="footer-slogan">A place to arrive. A feeling to return to.</p>
-        <nav class="footer-links" aria-label="Footer navigation">
-            <a href="#">About</a>
-            <a href="#">Services</a>
-            <a href="#">Contact us</a>
-        </nav>
-        <div class="footer-legal">
-            <span class="copyright">&copy; 2026 Royal Hotel</span>
-            <a href="#">Privacy policy</a>
-            <span class="separator">·</span>
-            <a href="#">Terms &amp; conditions</a>
+        <div class="navbar-actions">
+          <a href="index-ar.html" class="nav-action language-btn" aria-label="Switch to Arabic" title="Switch language">
+            <i class="fa-solid fa-globe" aria-hidden="true"></i><span>AR</span>
+          </a>
+          <button class="nav-action theme-btn" id="themeToggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+            <i class="fa-solid fa-moon" id="themeIcon" aria-hidden="true"></i>
+          </button>
+          <a href="Profile.html" class="nav-action profile-btn" aria-label="My Profile" title="My Profile">
+            <i class="fa-solid fa-user" aria-hidden="true"></i>
+          </a>
+          <a class="btn btn-royal btn-gold btn-book desktop-book-btn" href="Room.html">Book Now</a>
+          <button class="navbar-toggler in-res border-0 shadow-none" type="button"
+            data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+            aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="fa-solid fa-bars" aria-hidden="true"></i>
+          </button>
         </div>
-    </footer>
+      </div>
+    </nav>
+  </header>
 
+  <!-- Profile banner -->
+  <section class="profile-hero" aria-label="My Profile">
+    <div class="profile-hero-content">
+      <h1>My Profile</h1>
+      <nav class="profile-breadcrumb" aria-label="Breadcrumb">
+        <a href="Home.html">Home</a>
+        <span aria-hidden="true">&gt;</span>
+        <span aria-current="page">Profile</span>
+      </nav>
+    </div>
+  </section>
+
+  <main class="dashboard-page">
+    <div class="container dashboard-container">
+      <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="dashboard-sidebar">
+          <div class="user-summary">
+            <div class="avatar-wrap">
+              <img id="profileImage" src="Images/profile.jpg" alt="Profile picture">
+              <label for="uploadPhoto" class="avatar-edit" title="Change photo">
+                <i class="fa-solid fa-camera"></i>
+              </label>
+              <input type="file" id="uploadPhoto" accept="image/*" hidden>
+            </div>
+            <h2 id="sidebarName">Royal Guest</h2>
+            <p id="sidebarEmail">Add your email</p>
+          </div>
+
+          <nav class="dashboard-nav" aria-label="Dashboard sections">
+            <button class="dashboard-nav-link active" type="button" data-page="overview">
+              <i class="fa-solid fa-chart-pie"></i><span>Overview</span>
+            </button>
+            <button class="dashboard-nav-link" type="button" data-page="bookings">
+              <i class="fa-regular fa-calendar-check"></i><span>My Bookings</span>
+              <span class="nav-count" id="navBookingCount">0</span>
+            </button>
+            <button class="dashboard-nav-link" type="button" data-page="favorites">
+              <i class="fa-regular fa-heart"></i><span>My Favorites</span>
+              <span class="nav-count" id="navFavoriteCount">0</span>
+            </button>
+            <button class="dashboard-nav-link" type="button" data-page="personal">
+              <i class="fa-regular fa-user"></i><span>Personal Information</span>
+            </button>
+            <button class="dashboard-nav-link" type="button" data-page="help">
+              <i class="fa-regular fa-circle-question"></i><span>Help &amp; Support</span>
+            </button>
+            <button class="dashboard-nav-link delete-account-link" type="button" data-action="delete-account">
+              <i class="fa-regular fa-trash-can"></i><span>Delete Account</span>
+            </button>
+          </nav>
+        </aside>
+
+        <!-- Main dashboard panels -->
+        <div class="dashboard-main">
+
+          <!-- Overview -->
+          <section class="dashboard-panel active" id="page-overview">
+            <div class="panel-title">
+              <div><p class="eyebrow">YOUR ACCOUNT</p><h2>Dashboard Overview</h2></div>
+              <a href="Room.html" class="gold-outline-btn">Explore rooms</a>
+            </div>
+
+            <div class="stats-grid">
+              <article class="stat-card">
+                <span class="stat-icon"><i class="fa-regular fa-calendar-check"></i></span>
+                <p>Total Bookings</p><strong id="totalBookings">0</strong>
+              </article>
+              <article class="stat-card">
+                <span class="stat-icon"><i class="fa-solid fa-suitcase-rolling"></i></span>
+                <p>Upcoming Stays</p><strong id="upcomingCount">0</strong>
+              </article>
+              <article class="stat-card">
+                <span class="stat-icon"><i class="fa-regular fa-heart"></i></span>
+                <p>Saved Favorites</p><strong id="favoriteCount">0</strong>
+              </article>
+            </div>
+
+            <section class="content-card">
+              <div class="panel-title compact">
+                <div><p class="eyebrow">NEXT JOURNEY</p><h3>Upcoming Reservation</h3></div>
+                <button class="text-action" type="button" data-go="bookings">View all bookings</button>
+              </div>
+              <div id="overviewUpcoming" class="booking-list"></div>
+            </section>
+
+            <section class="content-card">
+              <div class="panel-title compact">
+                <div><p class="eyebrow">YOUR SHORTLIST</p><h3>Recently Saved Rooms</h3></div>
+                <button class="text-action" type="button" data-go="favorites">View favorites</button>
+              </div>
+              <div id="overviewFavorites" class="favorite-grid"></div>
+            </section>
+          </section>
+
+          <!-- Bookings -->
+          <section class="dashboard-panel" id="page-bookings">
+            <div class="panel-title">
+              <div><p class="eyebrow">RESERVATIONS</p><h2>My Bookings</h2><p class="panel-description">Track and manage all your hotel reservations.</p></div>
+            </div>
+
+            <div class="booking-filter" role="tablist" aria-label="Filter bookings">
+              <button type="button" class="filter-btn active" data-booking-filter="upcoming">Upcoming <span id="filterUpcoming">0</span></button>
+              <button type="button" class="filter-btn" data-booking-filter="previous">Previous <span id="filterPrevious">0</span></button>
+              <button type="button" class="filter-btn" data-booking-filter="cancelled">Cancelled <span id="filterCancelled">0</span></button>
+            </div>
+            <div id="bookingResults" class="booking-list"></div>
+          </section>
+
+          <!-- Favorites -->
+          <section class="dashboard-panel" id="page-favorites">
+            <div class="panel-title">
+              <div><p class="eyebrow">YOUR WISHLIST</p><h2>My Favorites</h2><p class="panel-description">Rooms you saved for your next stay.</p></div>
+              <a href="Room.html" class="gold-outline-btn">Discover rooms</a>
+            </div>
+            <div id="favoritesResults" class="favorite-grid"></div>
+          </section>
+
+          <!-- Personal details -->
+          <section class="dashboard-panel" id="page-personal">
+            <div class="panel-title"><div><p class="eyebrow">ACCOUNT SETTINGS</p><h2>Personal Information</h2><p class="panel-description">Keep your contact details up to date.</p></div></div>
+            <form id="profileForm" class="content-card dashboard-form">
+              <div class="form-grid">
+                <div class="form-field"><label for="profileName">Full Name</label><input id="profileName" name="name" type="text" placeholder="Your full name" required></div>
+                <div class="form-field"><label for="profileEmail">Email Address</label><input id="profileEmail" name="email" type="email" placeholder="name@example.com" required></div>
+              </div>
+              <p class="form-message" id="profileMessage" role="status"></p>
+              <button class="primary-btn" type="submit">Save Changes</button>
+            </form>
+          </section>
+
+          <!-- Help & Support -->
+          <section class="dashboard-panel" id="page-help">
+            <div class="panel-title">
+              <div>
+                <p class="eyebrow">WE ARE HERE TO HELP</p>
+                <h2>Help &amp; Support</h2>
+                <p class="panel-description">Have a question or need help with a reservation? Send us a message.</p>
+              </div>
+            </div>
+
+            <div class="content-card support-intro">
+              <h3>How can we help you?</h3>
+              <p>Write your question below. It will be saved in your support requests on this device.</p>
+            </div>
+
+            <form id="supportForm" class="content-card dashboard-form">
+              <div class="form-field">
+                <label for="supportTopic">Question topic</label>
+                <select id="supportTopic" required>
+                  <option value="" disabled selected>Select a topic</option>
+                  <option value="Booking">Booking or reservation</option>
+                  <option value="Payment">Payment</option>
+                  <option value="Room">Room information</option>
+                  <option value="Account">My account</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="supportQuestion">Your question</label>
+                <textarea id="supportQuestion" rows="5" placeholder="Type your question here..." required></textarea>
+              </div>
+              <p class="form-message" id="supportMessage" role="status"></p>
+              <button class="primary-btn" type="submit">Submit Question</button>
+            </form>
+
+            <section class="content-card">
+              <div class="panel-title compact">
+                <div><p class="eyebrow">YOUR MESSAGES</p><h3>My Support Requests</h3></div>
+              </div>
+              <div id="supportRequests" class="support-requests"></div>
+            </section>
+          </section>
+
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p class="footer-brand">ROYAL HOTEL</p>
+    <p class="footer-slogan">A place to arrive. A feeling to return to.</p>
+    <nav class="footer-links" aria-label="Footer navigation">
+      <a href="#">About</a><a href="#">Services</a><a href="#">Contact us</a>
+    </nav>
+    <div class="footer-legal">
+      <span class="copyright">&copy; 2026 Royal Hotel</span>
+      <a href="#">Privacy policy</a><span class="separator">·</span><a href="#">Terms &amp; conditions</a>
+    </div>
+  </footer>
+
+  <script src="JS/bootstrap.bundle.min.js"></script>
+  <script src="booking.js"></script>
 </body>
 </html>

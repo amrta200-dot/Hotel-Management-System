@@ -4,14 +4,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - Royal Hotel</title>
+    <title>Deluxe Room - Royal Hotel</title>
     <link rel="stylesheet" href="CSS/all.min.css">
     <link rel="stylesheet" href="CSS/bootstrap.min.css">
-<<<<<<< HEAD
-    <link rel="stylesheet" href="ROOM&Details&OFFERS CSS/Detail.css">
-=======
+
     <link rel="stylesheet" href="CSS/ROOM&Details&OFFERS-CSS/Detail.css">
->>>>>>> fbc48868542fb58cd0da6b9ce16c94b74421b4cc
+
     <link rel="stylesheet" href="CSS/login.css">
     <link rel="stylesheet" href="CSS/main.css">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -181,10 +179,10 @@
 
                 <p>per room, per night</p>
 
-                <button type="button" class="favorite-btn">
-                    ♡ &nbsp; Save to favorites
-                </button>
-
+           <!-- Standard Room -->
+<button type="button" class="favorite-btn" data-room-id="deluxe">
+  ♡ Save to favorites
+</button>
             </div>
 
         </div>
@@ -293,7 +291,7 @@
 
                     <h4>£285 / night</h4>
 
-                    <form class="room-reservation-form">
+                    <form class="room-reservation-form" data-room-id="deluxe">
 
                         <div class="form-group">
                             <label for="room-checkin">Check-in</label>
@@ -376,5 +374,6 @@
 
     <script src="JS/bootstrap.bundle.min.js"></script>
     <script src="JS/Amr.js"></script>
+    <script src="booking.js"></script>
 </body>
 </html>
