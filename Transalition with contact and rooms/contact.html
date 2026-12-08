@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="contact.title">Contact | Royal Hotel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600&family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>const savedLanguage = localStorage.getItem("royalHotelLanguage") || "en"; document.documentElement.lang = savedLanguage; document.documentElement.dir = savedLanguage === "ar" ? "rtl" : "ltr";</script>
+</head>
+
+<body>
+  <header>
+    <nav class="site-navbar navbar navbar-expand-lg navbar-dark">
+      <div class="container"><a class="navbar-brand d-flex align-items-center gap-2" href="index.html"
+          aria-label="Royal Hotel"><span class="brand-mark border p-2" aria-hidden="true">R</span><span><strong
+              class="d-block lh-1" data-i18n="brand.name">ROYAL HOTEL</strong><small class="d-block"
+              data-i18n="brand.tagline">LONDON · EST. 1924</small></span></a><button class="navbar-toggler"
+          type="button" data-bs-toggle="collapse" data-bs-target="#main-nav" aria-controls="main-nav"
+          aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+        <div class="collapse navbar-collapse" id="main-nav">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0 gap-lg-3">
+            <li class="nav-item"><a class="nav-link position-relative text-uppercase" href="index.html"
+                data-i18n="nav.home">Home</a></li>
+            <li class="nav-item"><a class="nav-link position-relative text-uppercase" href="rooms.html"
+                data-i18n="nav.rooms">Rooms</a></li>
+            <li class="nav-item"><a class="nav-link position-relative text-uppercase" href="index.html#offer"
+                data-i18n="nav.offers">Offers</a></li>
+            <li class="nav-item"><a class="nav-link active position-relative text-uppercase" href="contact.html"
+                data-i18n="nav.contact">Contact</a></li>
+          </ul>
+          <div class="d-flex align-items-center gap-2 ms-lg-3"><button
+              class="btn btn-sm btn-outline-gold lang-toggle text-uppercase" type="button" data-lang-toggle
+              aria-label="Switch language">EN</button><a class="btn btn-gold btn-sm" href="rooms.html#booking"
+              data-i18n="nav.book">Book now</a></div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="container py-5 reveal"><span class="eyebrow text-uppercase fw-semibold"
+        data-i18n="contact.eyebrow">We are here for you</span>
+      <h1 data-i18n="contact.heading">Let’s make it personal.</h1>
+      <p class="lead text-secondary col-lg-7" data-i18n="contact.intro">A question, a special occasion or the beginning
+        of your next stay. We would love to hear from you.</p>
+    </section>
+    <section class="container pb-5 reveal">
+      <div class="row g-5 align-items-start">
+        <div class="col-lg-5 pt-4 pt-lg-5">
+          <h2 data-i18n="contact.welcome">A warm welcome starts here.</h2>
+          <div class="my-4">
+            <p class="fw-semibold text-uppercase small text-warning mb-1" data-i18n="contact.visit">Visit us</p>
+            <p class="mb-1" data-i18n="contact.address1">24 Royal Crescent, Kensington</p>
+            <p data-i18n="contact.address2">London W8 5RF, United Kingdom</p>
+          </div>
+          <div class="my-4">
+            <p class="fw-semibold text-uppercase small text-warning mb-1" data-i18n="contact.call">Call us</p><a
+              class="contact-link d-block text-decoration-none mb-1" href="tel:+442079460850" dir="ltr"
+              data-i18n="contact.phone">+44 (0)20 7946 0850</a>
+            <p data-i18n="contact.hours">Reservations: Daily, 8:00 AM – 10:00 PM</p>
+          </div>
+          <div class="my-4">
+            <p class="fw-semibold text-uppercase small text-warning mb-1" data-i18n="contact.write">Write to us</p><a
+              class="contact-link text-decoration-none" href="mailto:reservations@royalhotel.com" dir="ltr"
+              data-i18n="contact.email">reservations@royalhotel.com</a>
+          </div><img class="img-fluid w-100" src="picture/entrance.jpg" alt="The entrance to Royal Hotel"
+            data-i18n-alt="contact.photoAlt">
+        </div>
+        <div class="col-lg-7">
+          <section class="card border-0 shadow-sm">
+            <div class="card-body p-4 p-lg-5">
+              <h2 class="mb-4" data-i18n="form.title">How may we help?</h2>
+              <div class="alert alert-success d-none" data-form-success data-i18n="form.success" role="status"
+                tabindex="-1">Thank you. Your message has been received. Our team will reply within 24 hours.</div>
+              <form id="contact-form" novalidate>
+                <div class="mb-3"><label class="form-label" for="full-name" data-i18n="form.name">Full
+                    name</label><input class="form-control" id="full-name" name="full-name" type="text"
+                    autocomplete="name" placeholder="Your full name" data-i18n-placeholder="form.namePlaceholder"
+                    required>
+                  <div class="invalid-feedback" id="name-error" data-error-for="full-name"></div>
+                </div>
+                <div class="mb-3"><label class="form-label" for="email" data-i18n="form.email">Email
+                    address</label><input class="form-control" id="email" name="email" type="email" autocomplete="email"
+                    placeholder="you@example.com" data-i18n-placeholder="form.emailPlaceholder" required>
+                  <div class="invalid-feedback" id="email-error" data-error-for="email"></div>
+                </div>
+                <div class="mb-3"><label class="form-label" for="request-type" data-i18n="form.type">Enquiry
+                    type</label><select class="form-select" id="request-type" name="request-type" required>
+                    <option value="" data-i18n="form.typePlaceholder">Select an enquiry type</option>
+                    <option value="reservation" data-i18n="form.typeReservation">Room reservation</option>
+                    <option value="occasion" data-i18n="form.typeOccasion">Special occasion</option>
+                    <option value="group" data-i18n="form.typeGroup">Group booking</option>
+                    <option value="question" data-i18n="form.typeQuestion">General question</option>
+                  </select>
+                  <div class="invalid-feedback" id="type-error" data-error-for="request-type"></div>
+                </div>
+                <div class="mb-3"><label class="form-label" for="message"
+                    data-i18n="form.message">Message</label><textarea class="form-control" id="message" name="message"
+                    rows="6" placeholder="Tell us how we can make your stay special..."
+                    data-i18n-placeholder="form.messagePlaceholder" required></textarea>
+                  <div class="d-flex justify-content-end"><small class="text-secondary" data-character-count
+                      data-i18n="form.characters">0 / 500</small></div>
+                  <div class="invalid-feedback" id="message-error" data-error-for="message"></div>
+                </div>
+                <div class="mb-3">
+                  <div class="form-check"><input class="form-check-input" id="consent" name="consent" type="checkbox"
+                      value="agreed" required><label class="form-check-label" for="consent" data-i18n="form.consent">I
+                      agree that Royal Hotel may use my details to reply to this enquiry.</label>
+                    <div class="invalid-feedback" id="consent-error" data-error-for="consent"></div>
+                  </div>
+                </div>
+                <button class="btn btn-olive" type="submit" data-i18n="form.send">Send your message</button>
+              </form>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+    <section class="py-5 bg-white reveal">
+      <div class="container"><span class="eyebrow text-uppercase fw-semibold" data-i18n="map.eyebrow">In the heart of
+          Kensington</span>
+        <h2 data-i18n="map.title">London, on your doorstep.</h2>
+        <p class="text-secondary" data-i18n="map.text">A peaceful address. An extraordinary city, just beyond the door.
+        </p>
+        <div class="row">
+          <div class="col-12"><iframe class="map-frame w-100 border-0" title="Royal Hotel location on Google Maps"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2482.5390204629425!2d-0.08301374014690417!3d51.521672709778784!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x48761caef3c10087%3A0x2c72c14a777c22b!2sMontcalm%20Royal%20London%20House!5e0!3m2!1sar!2seg!4v1796686074950!5m2!1sar!2seg"
+              width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+              referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer py-5 text-white">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-6"><a class="navbar-brand d-flex align-items-center gap-2 text-white" href="index.html"><span
+              class="brand-mark border p-2" aria-hidden="true">R</span><span><strong class="d-block lh-1"
+                data-i18n="brand.name">ROYAL HOTEL</strong><small class="d-block" data-i18n="brand.tagline">LONDON ·
+                EST. 1924</small></span></a>
+          <p class="lead mt-3" data-i18n="footer.tagline">A place to arrive. A feeling to return to.</p>
+          <p class="footer-text" data-i18n="footer.address">24 Royal Crescent, Kensington, London W8 5RF</p>
+        </div>
+        <div class="col-6 col-lg-3">
+          <h2 class="fs-5 text-white" data-i18n="footer.explore">Explore</h2><a
+            class="d-block position-relative text-decoration-none mb-2" href="index.html"
+            data-i18n="nav.home">Home</a><a class="d-block position-relative text-decoration-none mb-2"
+            href="rooms.html" data-i18n="nav.rooms">Rooms</a><a class="d-block position-relative text-decoration-none"
+            href="contact.html" data-i18n="nav.contact">Contact</a>
+        </div>
+        <div class="col-6 col-lg-3">
+          <h2 class="fs-5 text-white" data-i18n="footer.contact">Contact us</h2><a
+            class="contact-link d-block position-relative text-decoration-none mb-2" href="tel:+442079460850"
+            data-i18n="footer.phone">+44 (0)20 7946 0850</a><a
+            class="contact-link d-block position-relative text-decoration-none"
+            href="mailto:reservations@royalhotel.com" data-i18n="footer.email">reservations@royalhotel.com</a>
+        </div>
+      </div>
+      <div class="border-top border-secondary mt-4 pt-3 d-flex justify-content-between align-items-center gap-3">
+        <p class="mb-0" data-i18n="footer.copy">© 2026 Royal Hotel. All rights reserved.</p><button
+          class="btn btn-sm btn-outline-gold lang-toggle text-uppercase" type="button" data-lang-toggle
+          aria-label="Switch language">EN</button>
+      </div>
+    </div>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/translations.js"></script>
+  <script src="js/main.js"></script>
+</body>
+
+</html>
