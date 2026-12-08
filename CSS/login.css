@@ -355,7 +355,7 @@ body.dark-mode .nav-action {
 @media (max-width: 575.98px) {
 
     .site-header .container-fluid {
-        padding: 0 14px;
+        padding: 0 8px;
     }
 
     .brand-name {
@@ -397,6 +397,13 @@ body.dark-mode .nav-action {
     }
     .ghhgg{
         font-size: 16px !important;
+    }
+    .gmes{
+        font-size: 10px !important;
+        
+    }
+    .gggggg{
+        padding: 10px 5px !important;
     }
 }
 /* ========== 5. Login section ========== */
