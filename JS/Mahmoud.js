@@ -191,6 +191,10 @@
             renderFavorites();
         }
 
+        if (pageName === "help") {
+            window.renderSupportRequests();
+        }
+
         window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
