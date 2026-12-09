@@ -249,3 +249,72 @@
     }
 
 }
+
+.success-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 99999;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.success-modal.show {
+  display: flex;
+}
+
+.success-modal-content {
+  background: #fff;
+  width: 100%;
+  max-width: 400px;
+  padding: 35px 25px;
+  border-radius: 18px;
+  text-align: center;
+  animation: modalPop 0.3s ease;
+}
+
+.success-icon {
+  width: 75px;
+  height: 75px;
+  margin: 0 auto 20px;
+  background: #e5f7ed;
+  color: #198754;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 35px;
+}
+
+.success-modal-content h2 {
+  margin-bottom: 10px;
+  color: #222;
+}
+
+.success-modal-content p {
+  color: #777;
+  margin-bottom: 25px;
+}
+
+.success-modal-content button {
+  background: #198754;
+  color: white;
+  border: none;
+  padding: 12px 30px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+@keyframes modalPop {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
