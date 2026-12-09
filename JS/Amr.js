@@ -4,6 +4,33 @@ let helpButton = document.getElementById("helpButton");
 let helpPanel = document.getElementById("helpPanel");
 let closeHelp = document.getElementById("closeHelp");
 let helpForm = document.getElementById("helpForm");
+// Success Modal
+function showSuccessModal(message, title = "Done!") {
+
+    const modal = document.getElementById("successModal");
+
+    if (!modal) return;
+
+    document.getElementById("successTitle").textContent = title;
+    document.getElementById("successMessage").textContent = message;
+
+    modal.classList.add("show");
+    console.log("Success Modal Opened");
+}
+
+// Close Success Modal
+document.addEventListener("click", function(event) {
+
+    if (
+        event.target.id === "successClose" ||
+        event.target.id === "successModal"
+    ) {
+        document.getElementById("successModal").classList.remove("show");
+    }
+
+});
+
+
 
 // Check Help Elements
 if (helpButton && helpPanel) {
@@ -57,13 +84,24 @@ if (helpForm && helpPanel) {
             date: new Date().toLocaleDateString()
         };
 
+    
         let requests = JSON.parse(localStorage.getItem("helpRequests")) || [];
+        // Show Success Modal
+if (type === "Complaint") {
+    showSuccessModal(
+        "Your complaint has been sent successfully!",
+        "Complaint Confirmed!"
+    );
+} else {
+    showSuccessModal(
+        "Your request has been sent successfully!",
+        "Request Sent!"
+    );
+}
 
         requests.push(newRequest);
 
         localStorage.setItem("helpRequests", JSON.stringify(requests));
-
-        alert("Your message has been sent successfully!");
 
         helpForm.reset();
 
@@ -415,7 +453,11 @@ phone: guestPhone.value,
 
 
     // Show Success Message
-    alert("Your room has been booked successfully!");
+// Show Success Modal
+showSuccessModal(
+    "Your room has been booked successfully!",
+    "Booking Confirmed!"
+);
 
 
     // Reset Form
